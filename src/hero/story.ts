@@ -7,6 +7,7 @@
 import { Renderer } from './engine';
 import type { Rect } from './engine';
 import { CAPTIONS, CHAPTERS, END, FINAL, createStory } from './scenes';
+import { setTheme } from './palette';
 import { Score } from './sound';
 import type { Caption } from './scenes';
 import { clamp, inCubic, outCubic } from './util';
@@ -92,6 +93,11 @@ export function initHeroStory(hero: HTMLElement): void {
     !captionHost || !finalEl || !toggle || !skip || !soundBtn || !chapterList
   ) return;
 
+  // data-theme="light" on the hero draws the story in ink on white
+  const light = hero.dataset.theme === 'light';
+  setTheme(light ? 'light' : 'dark');
+  const seenKey = light ? `${SEEN_KEY}:light` : SEEN_KEY;
+
   let renderer: Renderer;
   try {
     renderer = new Renderer(canvas);
@@ -104,13 +110,13 @@ export function initHeroStory(hero: HTMLElement): void {
   const params = new URLSearchParams(location.search);
   let seen = false;
   try {
-    seen = sessionStorage.getItem(SEEN_KEY) === '1';
+    seen = sessionStorage.getItem(seenKey) === '1';
   } catch {
     /* storage blocked */
   }
   const markSeen = () => {
     try {
-      sessionStorage.setItem(SEEN_KEY, '1');
+      sessionStorage.setItem(seenKey, '1');
     } catch {
       /* storage blocked */
     }

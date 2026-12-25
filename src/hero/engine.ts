@@ -6,7 +6,7 @@
 // (a region of the hero) with local units, mapped through setStage.
 // ============================================================
 
-import { RAMP, rampIndex, rgba } from './palette';
+import { RAMP, rampIndex, rgba, theme } from './palette';
 
 export interface Rect {
   x: number;
@@ -66,6 +66,17 @@ function makeSprite(r: number, g: number, b: number): HTMLCanvasElement {
   const x = c.getContext('2d')!;
   const h = SPRITE / 2;
   const grad = x.createRadialGradient(h, h, 0, h, h, h);
+  if (!theme.glow) {
+    // ink: a solid dot with a soft edge and only a trace of halo
+    grad.addColorStop(0, `rgba(${r},${g},${b},1)`);
+    grad.addColorStop(0.17, `rgba(${r},${g},${b},0.96)`);
+    grad.addColorStop(0.25, `rgba(${r},${g},${b},0.3)`);
+    grad.addColorStop(0.42, `rgba(${r},${g},${b},0.07)`);
+    grad.addColorStop(0.75, `rgba(${r},${g},${b},0)`);
+    x.fillStyle = grad;
+    x.fillRect(0, 0, SPRITE, SPRITE);
+    return c;
+  }
   const hot = (v: number) => Math.round(v + (255 - v) * 0.72);
   grad.addColorStop(0, `rgba(${hot(r)},${hot(g)},${hot(b)},1)`);
   grad.addColorStop(0.13, `rgba(${r},${g},${b},0.95)`);
@@ -222,7 +233,7 @@ export class Renderer {
     ctx.globalAlpha = 1;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.strokeStyle = rgba(c, a);
+    ctx.strokeStyle = rgba(c, a * theme.line);
     ctx.lineWidth = width;
     ctx.stroke();
   }
@@ -233,11 +244,11 @@ export class Renderer {
     const { ctx } = this;
     ctx.globalAlpha = 1;
     if (glow > 0) {
-      ctx.strokeStyle = rgba(c, a * glow);
+      ctx.strokeStyle = rgba(c, a * glow * theme.halo);
       ctx.lineWidth = width * 6;
       ctx.stroke();
     }
-    ctx.strokeStyle = rgba(c, a);
+    ctx.strokeStyle = rgba(c, a * theme.line);
     ctx.lineWidth = width;
     ctx.stroke();
   }
@@ -262,8 +273,8 @@ export class Renderer {
   }
 
   private font(size: number, weight: number): void {
-    this.ctx.font = `${weight} ${size.toFixed(2)}px Outfit, system-ui, sans-serif`;
-    if (this.spacing) (this.ctx as SpacedContext).letterSpacing = `${(size * 0.16).toFixed(2)}px`;
+    this.ctx.font = `${weight} ${size.toFixed(2)}px ${theme.font}`;
+    if (this.spacing) (this.ctx as SpacedContext).letterSpacing = `${(size * theme.labelSpacing).toFixed(2)}px`;
   }
 
   private measure(text: string, size: number): number {
@@ -277,41 +288,43 @@ export class Renderer {
   }
 
   /** UI-style label chip. `dot` is a palette colour for the status dot, or -1. */
-  chip(text: string, x: number, y: number, a: number, dot = -1, align: CanvasTextAlign = 'center'): void {
+  chip(label: string, x: number, y: number, a: number, dot = -1, align: CanvasTextAlign = 'center'): void {
     if (a <= 0.01) return;
     const { ctx } = this;
     const fs = this.fs;
-    const size = 10 * fs;
+    const text = theme.labelCaps ? label : label[0] + label.slice(1).toLowerCase();
+    const size = theme.labelSize * fs;
     const prevOp = ctx.globalCompositeOperation;
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
-    this.font(size, 500);
+    this.font(size, theme.labelWeight);
     const tw = this.measure(text, size);
     const padX = 10 * fs;
-    const h = 22 * fs;
+    const h = (theme.labelSize + 12) * fs;
     const dotW = dot >= 0 ? 11 * fs : 0;
     const w = tw + padX * 2 + dotW;
     const x0 = align === 'center' ? x - w / 2 : align === 'left' ? x : x - w;
     ctx.beginPath();
-    const r = h / 2;
-    ctx.moveTo(x0 + r, y - r);
-    ctx.lineTo(x0 + w - r, y - r);
-    ctx.arc(x0 + w - r, y, r, -Math.PI / 2, Math.PI / 2);
-    ctx.lineTo(x0 + r, y + r);
-    ctx.arc(x0 + r, y, r, Math.PI / 2, (Math.PI * 3) / 2);
+    const r = theme.labelRadius < 0 ? h / 2 : theme.labelRadius;
+    const y0 = y - h / 2;
+    ctx.moveTo(x0 + r, y0);
+    ctx.arcTo(x0 + w, y0, x0 + w, y0 + h, r);
+    ctx.arcTo(x0 + w, y0 + h, x0, y0 + h, r);
+    ctx.arcTo(x0, y0 + h, x0, y0, r);
+    ctx.arcTo(x0, y0, x0 + w, y0, r);
     ctx.closePath();
-    ctx.fillStyle = `rgba(7,10,26,${(0.82 * a).toFixed(3)})`;
+    ctx.fillStyle = `rgba(${theme.labelFill},${(theme.labelFillAlpha * a).toFixed(3)})`;
     ctx.fill();
-    ctx.strokeStyle = `rgba(165,180,252,${(0.26 * a).toFixed(3)})`;
+    ctx.strokeStyle = `rgba(${theme.labelEdge},${(theme.labelEdgeAlpha * a).toFixed(3)})`;
     ctx.lineWidth = 1;
     ctx.stroke();
     if (dot >= 0) {
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = theme.blend;
       this.dot(x0 + padX + 2.5 * fs, y, 2.2 * fs, a, dot);
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
     }
-    ctx.fillStyle = `rgba(226,232,255,${(0.94 * a).toFixed(3)})`;
+    ctx.fillStyle = `rgba(${theme.labelText},${(0.94 * a).toFixed(3)})`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText(text, x0 + padX + dotW, y + 0.5 * fs);
