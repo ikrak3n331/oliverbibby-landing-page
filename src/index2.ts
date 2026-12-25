@@ -1,9 +1,24 @@
-// Behaviour for index2.html, the draft homepage: the hero story and the project hover.
-import { initHeroStory } from './hero/story';
+// Behaviour for index2.html, the draft homepage: the animation player and the project hover.
+import type { HeroStory } from './hero/story';
 import { clamp } from './hero/util';
 
-const hero = document.querySelector<HTMLElement>('.hero--story');
-if (hero) initHeroStory(hero);
+// ── Watch Animation ──────────────────────────────────────────
+const player = document.querySelector<HTMLDialogElement>('.player')!;
+let story: HeroStory | undefined;
+
+document.querySelector('.watch')!.addEventListener('click', async () => {
+  player.showModal();
+  if (story) {
+    story.play();
+    return;
+  }
+  const { initHeroStory } = await import('./hero/story');
+  // it may have been closed, or opened twice, while loading
+  if (player.open && !story) story = initHeroStory(player.querySelector<HTMLElement>('.hero--story')!, true);
+});
+player.addEventListener('close', () => story?.stop());
+player.querySelector('.player__close')!.addEventListener('click', () => player.close());
+player.querySelector('a[href="#work"]')!.addEventListener('click', () => player.close());
 
 // ── Project images ───────────────────────────────────────────
 // Hovering (or tabbing to) a project lifts its images over the row. The fan trails the cursor and tilts with speed.

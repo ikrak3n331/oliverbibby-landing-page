@@ -77,7 +77,18 @@ function clearReveal(el: HTMLElement): void {
   el.style.filter = '';
 }
 
-export function initHeroStory(hero: HTMLElement): void {
+export interface HeroStory {
+  /** Plays from the beginning. */
+  play(): void;
+  /** Pauses and mutes. */
+  stop(): void;
+}
+
+/**
+ * Runs the story in `hero`. By default it plays once per session, or shows its final
+ * frame for reduced motion. With `manual` the visitor asked for it, so it always plays.
+ */
+export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | undefined {
   const q = <T extends HTMLElement>(sel: string) => hero.querySelector<T>(sel);
   const canvas = q<HTMLCanvasElement>('.hero__canvas');
   const copy = q('.hero__copy');
@@ -94,9 +105,7 @@ export function initHeroStory(hero: HTMLElement): void {
   ) return;
 
   // data-theme="light" on the hero draws the story in ink on white
-  const light = hero.dataset.theme === 'light';
-  setTheme(light ? 'light' : 'dark');
-  const seenKey = light ? `${SEEN_KEY}:light` : SEEN_KEY;
+  setTheme(hero.dataset.theme === 'light' ? 'light' : 'dark');
 
   let renderer: Renderer;
   try {
@@ -110,13 +119,14 @@ export function initHeroStory(hero: HTMLElement): void {
   const params = new URLSearchParams(location.search);
   let seen = false;
   try {
-    seen = sessionStorage.getItem(seenKey) === '1';
+    seen = sessionStorage.getItem(SEEN_KEY) === '1';
   } catch {
     /* storage blocked */
   }
   const markSeen = () => {
+    if (manual) return;
     try {
-      sessionStorage.setItem(seenKey, '1');
+      sessionStorage.setItem(SEEN_KEY, '1');
     } catch {
       /* storage blocked */
     }
@@ -126,6 +136,7 @@ export function initHeroStory(hero: HTMLElement): void {
   const spacer = q('.hero__spacer');
   const measure = () => {
     const h = hero.getBoundingClientRect();
+    if (!h.width) return; // hidden: keep the last layout
     const rel = (r: DOMRect): Rect => ({ x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height });
     // where the copy would sit in each arrangement, so every stage is known up front
     const align = storyEl.dataset.align ?? 'left';
@@ -340,7 +351,7 @@ export function initHeroStory(hero: HTMLElement): void {
     wake();
   });
 
-  soundBtn.addEventListener('click', () => {
+  const toggleSound = () => {
     score.update(T, playing, complete);
     if (score.on) score.disable();
     else score.enable();
@@ -348,7 +359,8 @@ export function initHeroStory(hero: HTMLElement): void {
     soundBtn.dataset.state = on ? 'on' : 'off';
     soundBtn.setAttribute('aria-pressed', String(on));
     soundBtn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
-  });
+  };
+  soundBtn.addEventListener('click', toggleSound);
 
   skip.addEventListener('click', () => {
     markSeen();
@@ -394,7 +406,7 @@ export function initHeroStory(hero: HTMLElement): void {
   const devT = import.meta.env.DEV && params.has('t') ? Number(params.get('t')) : Number.NaN;
   if (!Number.isNaN(devT)) {
     T = devT;
-  } else if (reduced.matches || (seen && !params.has('story'))) {
+  } else if (!manual && (reduced.matches || (seen && !params.has('story')))) {
     finish();
   } else {
     playing = true;
@@ -436,4 +448,16 @@ export function initHeroStory(hero: HTMLElement): void {
     draw();
     wake();
   });
+
+  return {
+    play() {
+      measure();
+      jump(0, true);
+    },
+    stop() {
+      playing = false;
+      if (score.on) toggleSound();
+      updateControls();
+    },
+  };
 }
