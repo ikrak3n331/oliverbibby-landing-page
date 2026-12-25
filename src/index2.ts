@@ -1,6 +1,25 @@
-// Behaviour for index2.html, the draft homepage: the animation player and the project hover.
+// Behaviour for index2.html, the draft homepage: the top bar, the animation player and the project hover.
 import type { HeroStory } from './hero/story';
 import { clamp } from './hero/util';
+
+// ── Top bar ──────────────────────────────────────────────────
+// Slides in when someone scrolls back up, and away again on the way down. It stays hidden
+// while the headline is on screen, so the name is never shown twice.
+const bar = document.querySelector('.head')!;
+const headline = document.querySelector('h1')!;
+const scrolled = () => clamp(scrollY, 0, document.documentElement.scrollHeight - innerHeight); // ignores overscroll bounce
+let from = scrolled();
+let jumped = false;
+addEventListener('scroll', () => {
+  const y = scrolled();
+  if (jumped || headline.getBoundingClientRect().bottom > 0 || y > from) bar.classList.remove('show');
+  else if (y < from - 4) bar.classList.add('show');
+  else return; // too small to count yet
+  from = y;
+  jumped = false;
+}, { passive: true });
+// Following a link to a section shouldn't bring the bar down over its heading
+document.addEventListener('click', e => { if ((e.target as Element).closest('a[href^="#"]')) jumped = true; });
 
 // ── Watch Animation ──────────────────────────────────────────
 const player = document.querySelector<HTMLDialogElement>('.player')!;

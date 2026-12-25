@@ -52,6 +52,10 @@ p, dd, td { text-wrap: pretty; }
 .nav { display: flex; gap: 36px; white-space: nowrap; }
 .nav a { padding-block: 10px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: color .15s ease; }
 .nav a:hover { color: var(--blue); }
+/* Out of sight until someone scrolls back up (src/index2.ts), or tabs to it. Without JavaScript it stays put */
+.js .head { position: fixed; inset: 0 0 auto; z-index: 10; margin: 0; padding-inline: var(--edge); background: #FFFFFF; border-bottom: 1px solid var(--rule); transform: translateY(-100%); transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+.js .head.show, .js .head:has(:focus-visible) { transform: none; }
+.js .profile { border-top: 0; padding-top: clamp(48px, 7.4vw, 112px); }
 
 /* Type */
 h1, h2, h3, .lede, blockquote { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
