@@ -235,8 +235,7 @@ html:has(.player[open]) { overflow: hidden; }
 .foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; margin-inline: var(--edge); padding-block: 26px 36px; border-top: 1px solid var(--ink); font-size: 1rem; }
 .foot .name { grid-column: 1 / span 3; }
 .foot .name b { display: block; font-weight: 600; }
-.foot .line { grid-column: 4 / span 4; font-family: var(--serif); font-size: 1.25rem; letter-spacing: -.01em; }
-.foot ul { grid-column: 8 / span 3; display: flex; gap: 28px; }
+.foot ul { grid-column: 4 / span 5; display: flex; gap: 28px; }
 .foot li a { display: inline-block; padding-block: 8px; font-weight: 500; text-decoration: none; transition: color .15s ease; }
 .foot li a:hover { color: var(--blue); }
 .foot .copy { grid-column: 11 / -1; text-align: right; }
@@ -261,9 +260,8 @@ html:has(.player[open]) { overflow: hidden; }
   .facts, .profile .body { grid-column: 1 / -1; grid-row: auto; }
   .facts { padding: 0; margin-top: 44px; }
   .foot .name { grid-column: 1 / span 5; }
-  .foot .line { grid-column: 6 / -1; }
-  .foot ul { grid-column: 1 / span 5; margin-top: 16px; }
-  .foot .copy { grid-column: 6 / -1; text-align: left; }
+  .foot ul { grid-column: 6 / span 4; }
+  .foot .copy { grid-column: 10 / -1; }
 }
 /* Narrow screens: the visual sits above the copy. Keep 900px in step with src/hero/story.ts */
 @media (max-width: 900px) {
@@ -290,7 +288,7 @@ html:has(.player[open]) { overflow: hidden; }
   .logos { --k: .58; }
   .logos li { height: 104px; }
   .foot { row-gap: 14px; }
-  .foot .name, .foot .line, .foot ul, .foot .copy { grid-column: 1 / -1; margin: 0; }
+  .foot .name, .foot ul, .foot .copy { grid-column: 1 / -1; text-align: left; }
 }
 @media (max-width: 599px) {
   .head { padding-block: 10px; gap: 12px; }
