@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UX review of the hero | Oliver Bibby</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&family=Source+Serif+4:opsz,wght@8..60,300..500&display=swap">
+<link rel="stylesheet" href="/src/index2.css">
+<style>
+main { max-width: 1120px; margin: 0 auto; padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 40px) 80px; }
+h1 { font-size: clamp(2.125rem, 4vw, 3.25rem); line-height: 1.08; letter-spacing: -.024em; }
+h2 { margin-top: clamp(48px, 6vw, 76px); font-size: clamp(1.625rem, 2.6vw, 2.125rem); }
+.sum { margin-top: 16px; max-width: 40em; font-size: 1.125rem; color: var(--slate); }
+.shot { position: relative; margin-top: 32px; border: 1px solid var(--rule); }
+.shot img { width: 100%; height: auto; }
+.pin { position: absolute; display: grid; place-items: center; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--ink); color: #FFFFFF; box-shadow: 0 0 0 3px #FFFFFF; font-size: .9375rem; font-weight: 600; line-height: 1; }
+ol { margin: 28px 0 0; padding: 0; list-style: none; }
+ol li { display: grid; grid-template-columns: 28px minmax(0, 5fr) minmax(0, 6fr); gap: 4px 24px; padding-block: 18px 20px; border-top: 1px solid var(--rule); }
+ol .pin { position: static; margin: 0; box-shadow: none; }
+ol b { font-weight: 600; line-height: 1.5; }
+ol p { color: var(--slate); }
+ol p + p { margin-top: 6px; color: var(--ink); }
+.scroll { margin-top: 24px; overflow-x: auto; }
+table { width: 100%; min-width: 760px; border-collapse: collapse; text-align: left; font-size: 1rem; line-height: 1.5; }
+th, td { padding: 14px 20px 14px 0; border-top: 1px solid var(--rule); vertical-align: top; }
+thead :is(th, td) { border-top: 0; font-weight: 600; }
+tbody th { width: 8.5em; font-weight: 500; }
+td { color: var(--slate); }
+thead a { color: var(--blue); }
+.pick { margin-top: 20px; max-width: 42em; }
+.pick + .pick { margin-top: 12px; }
+@media (max-width: 720px) {
+  ol li { grid-template-columns: 28px minmax(0, 1fr); }
+  ol li div { grid-column: 2; }
+  .shot .pin { width: 20px; height: 20px; margin: -10px 0 0 -10px; font-size: .75rem; box-shadow: 0 0 0 2px #FFFFFF; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>The hero repeats itself before it says anything new</h1>
+  <p class="sum">You were right about the name and the menu. Your title, city and Case Studies link are also said twice, and your strongest evidence sits near the bottom of the page.</p>
+
+  <div class="shot">
+    <img src="art/current.webp" width="1440" height="900" alt="The current hero with six numbered markers, explained in the list below.">
+    <span class="pin" style="left:18%;top:4.6%" aria-hidden="true">1</span>
+    <span class="pin" style="left:73%;top:4.6%" aria-hidden="true">2</span>
+    <span class="pin" style="left:25.3%;top:33.5%" aria-hidden="true">3</span>
+    <span class="pin" style="left:42.3%;top:61.6%" aria-hidden="true">4</span>
+    <span class="pin" style="left:86%;top:44%" aria-hidden="true">5</span>
+    <span class="pin" style="left:86%;top:86%" aria-hidden="true">6</span>
+  </div>
+
+  <ol>
+    <li><span class="pin">1</span><div><b>Your name is said twice</b></div><div><p>The logo and the headline are both “Oliver Bibby”, one just under the other. The biggest words on the page tell people something they already know.</p><p>Say it once, as the logo or as the headline.</p></div></li>
+    <li><span class="pin">2</span><div><b>The menu repeats the page</b></div><div><p>Home links to the page you are already on, and Case Studies is also a button below. Only Contact is unique.</p><p>Keep Contact and drop the rest.</p></div></li>
+    <li><span class="pin">3</span><div><b>The side facts repeat the intro</b></div><div><p>“Experience leader” and “Melbourne” are in both. The facts are on the left, so they are likely to be read before your pitch.</p><p>Fold them into one line under the headline.</p></div></li>
+    <li><span class="pin">4</span><div><b>The loudest button is the animation</b></div><div><p>Someone hiring a leader wants your work first. The solid blue button should take them there.</p><p>Make Case Studies the solid button and Watch Animation the outlined one.</p></div></li>
+    <li><span class="pin">5</span><div><b>Nothing to look at</b></div><div><p>The hero is all text, and the right side is empty on a desktop screen.</p><p>Add one picture that carries an idea about how you lead.</p></div></li>
+    <li><span class="pin">6</span><div><b>No proof on the first screen</b></div><div><p>Nestlé, Bupa, Jeep and your other clients start almost five screens down on a laptop.</p><p>Bring the logos up to the hero.</p></div></li>
+  </ol>
+
+  <h2>How each option answers it</h2>
+  <div class="scroll" tabindex="0" role="region" aria-label="Comparison of the four options">
+    <table>
+      <thead><tr><td></td><th><a href="option-1.html" data-hero="1">1 Statement</a></th><th><a href="option-2.html" data-hero="2">2 Signature</a></th><th><a href="option-3.html" data-hero="3">3 Credibility</a></th><th><a href="option-4.html" data-hero="4">4 People</a></th></tr></thead>
+      <tbody>
+        <tr><th>Your name</th><td>Logo only</td><td>Headline only</td><td>Logo only</td><td>Logo only</td></tr>
+        <tr><th>Menu</th><td>Contact</td><td>None</td><td>How I Lead, Contact</td><td>Contact</td></tr>
+        <tr><th>Headline</th><td>What you do</td><td>Who you are</td><td>What you solve</td><td>What you believe</td></tr>
+        <tr><th>Picture</th><td>One line linking many arches</td><td>Loose blocks becoming ordered</td><td>Many threads becoming one</td><td>People moving together</td></tr>
+        <tr><th>Animation</th><td>Outlined button</td><td>Outlined button</td><td>The picture plays it</td><td>Outlined button</td></tr>
+        <tr><th>Client logos</th><td>Stay lower down</td><td>Stay lower down</td><td>In the hero</td><td>Stay lower down</td></tr>
+        <tr><th>Watch out for</th><td>The picture is the most abstract</td><td>Relies on people knowing your name</td><td>The busiest of the four</td><td>No proof until you scroll</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>My pick: 4, with the client logos from 3</h2>
+  <p class="pick">You asked for leadership over design detail, and 4 is the only one that shows people. The headline is your own line, and the picture says the same thing.</p>
+  <p class="pick">Its one gap is proof. Adding the row of client logos from 3 underneath would close it.</p>
+</main>
+<script>
+  // Inside the click-through page, switch its tab; on its own, just follow the link
+  if (parent !== window) document.querySelectorAll('[data-hero]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); parent.postMessage({ hero: a.dataset.hero }, location.origin); }));
+</script>
+</body>
+</html>

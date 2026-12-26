@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oliver Bibby | Experience Leader</title>
+<meta name="description" content="Oliver Bibby is a Melbourne-based experience leader connecting people, technology and strategy to create better digital experiences.">
+<link rel="icon" href="option-c/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&family=Source+Serif+4:opsz,wght@8..60,300..500&display=swap">
+<style>
+:root {
+  --ink: #0F172A;
+  --slate: #475569;
+  --rule: #CDD4DE;
+  --blue: #0066FF;
+  --edge: max(clamp(20px, 5vw, 80px), (100vw - 1360px) / 2);
+  --gap: clamp(20px, 2.2vw, 32px);
+  --pad: clamp(56px, 6.6vw, 96px);
+  --serif: "Source Serif 4", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: "Libre Franklin", "Franklin Gothic Book", "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #FFFFFF;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1, h2, h3, p, ul, dl, dd, blockquote, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; }
+.nb { white-space: nowrap; }
+a { color: inherit; }
+p, dd, td { text-wrap: pretty; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+
+.skip { position: absolute; left: var(--edge); top: -100px; z-index: 2; padding: 12px 18px; background: var(--ink); color: #FFFFFF; text-decoration: none; }
+.skip:focus { top: 10px; }
+
+/* The grid: three columns of label, nine of content */
+.row {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap);
+  margin-inline: var(--edge); padding-block: var(--pad);
+  border-top: 1px solid var(--rule);
+}
+.label { grid-column: 1 / span 3; font-size: 1rem; font-weight: 600; line-height: 1.5; align-self: baseline; }
+.body { grid-column: 4 / -1; align-self: baseline; display: grid; grid-template-columns: subgrid; }
+.body > * { grid-column: 1 / -1; }
+
+/* Header */
+.head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-inline: var(--edge); padding-block: 20px; }
+.logo { display: block; flex: none; padding-block: 8px; }
+.logo img { width: auto; height: 26px; }
+.nav { display: flex; gap: 36px; white-space: nowrap; }
+.nav a { padding-block: 10px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: color .15s ease; }
+.nav a:hover { color: var(--blue); }
+
+/* Type */
+h1, h2, h3, .lede, blockquote { font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(3rem, 7.6vw, 7rem); line-height: .98; letter-spacing: -.032em; font-weight: 380; }
+h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.1; letter-spacing: -.02em; }
+h3 { font-size: clamp(1.4375rem, 1.8vw, 1.625rem); line-height: 1.25; letter-spacing: -.01em; }
+.intro { margin-top: 20px; max-width: 34em; font-size: clamp(1.0625rem, 1.35vw, 1.1875rem); color: var(--slate); text-wrap: balance; }
+
+/* Buttons and links */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; margin-top: 36px; }
+.button { display: inline-block; justify-self: start; padding: 15px 26px; background: var(--blue); color: #FFFFFF; border-radius: 2px; font-size: 1rem; font-weight: 600; line-height: 1.3; text-decoration: none; transition: background-color .15s ease; }
+.button:hover { background: var(--ink); }
+.link { padding-block: 6px; font-weight: 600; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: color .15s ease; }
+.link:hover { color: var(--blue); }
+
+/* Profile */
+.profile { scroll-margin-top: 100px; padding-top: clamp(40px, 5.6vw, 84px); }
+.profile .body { grid-row: 1; }
+.lede { margin-top: clamp(20px, 2.6vw, 36px); max-width: 24em; font-size: clamp(1.375rem, 2.35vw, 2.125rem); line-height: 1.28; letter-spacing: -.012em; }
+.lede + p { margin-top: 20px; max-width: 34em; font-size: clamp(1.0625rem, 1.35vw, 1.1875rem); color: var(--slate); }
+.facts { grid-column: 1 / span 3; grid-row: 1; padding-right: 12%; padding-top: clamp(0px, 1.2vw, 18px); }
+.facts div { padding-block: 14px 16px; border-top: 1px solid var(--rule); }
+.facts div:last-child { border-bottom: 1px solid var(--rule); }
+.facts dt { font-size: .9375rem; color: var(--slate); }
+.facts dd { font-weight: 500; line-height: 1.45; text-wrap: balance; }
+
+/* Remit: three columns */
+.three { display: grid; grid-template-columns: subgrid; margin-top: 52px; }
+.three > div { grid-column: span 3; padding-top: 20px; border-top: 1px solid var(--ink); }
+.three p { margin-top: 10px; color: var(--slate); font-size: 1rem; }
+.three ul { margin-top: 16px; font-size: 1rem; font-weight: 500; }
+
+/* How I lead: two by two */
+.four { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); margin-top: 52px; }
+.four > div { padding-block: 22px 36px; border-top: 1px solid var(--rule); }
+.four > div:nth-child(n+3) { padding-bottom: 0; }
+.four p { margin-top: 8px; max-width: 32em; color: var(--slate); }
+
+/* Outcomes */
+#work { scroll-margin-top: 0; }
+/* The table's columns sit on the page grid: engagement names fill the label column */
+.ledger { grid-column: 1 / -1; display: block; margin-top: clamp(36px, 4vw, 56px); text-align: left; font-size: 1rem; line-height: 1.5; }
+.ledger thead, .ledger tbody { display: block; }
+.ledger tr { display: grid; grid-template-columns: calc(25% - var(--gap) * .75) 6.4fr 8fr 5.25rem 13fr 11fr; column-gap: var(--gap); align-items: baseline; }
+.ledger th, .ledger td { padding: 0; }
+.ledger thead tr { padding-bottom: 12px; }
+.ledger thead th { font-size: .9375rem; font-weight: 600; }
+.ledger tbody tr { padding-block: 20px 26px; border-top: 1px solid var(--rule); }
+.ledger tbody tr:first-child { border-top-color: var(--ink); }
+.ledger tbody tr:last-child { padding-bottom: 0; }
+.ledger tbody th { font-family: var(--serif); font-size: 1.375rem; font-weight: 400; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+.ledger tbody th a { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: #94A3B8; text-underline-offset: 5px; transition: color .15s ease, text-decoration-color .15s ease; }
+.ledger tbody th a:hover { color: var(--blue); text-decoration-color: currentColor; }
+.ledger td { color: var(--slate); }
+.ledger .strong { color: var(--ink); }
+.ledger .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Project images. Touch screens: one image inside each entry.
+   Mouse and keyboard: a fan of three that springs up over the row and follows the cursor (script at the end) */
+.peek { display: block; max-width: 460px; margin-bottom: 18px; }
+.peek img { width: 100%; height: auto; }
+.peek img + img { display: none; }
+.ledger tbody tr { position: relative; }
+.ledger tbody th a::after { content: ""; position: absolute; inset: 0; } /* the whole row is the link */
+.ledger tbody :is(a, td), .ledger td::before { transition: color .2s ease, text-decoration-color .2s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .ledger.on tbody tr:not(.now) :is(a, td), .ledger.on tbody tr:not(.now) td::before { color: #A3ADBB; text-decoration-color: #D5DBE3; }
+  .ledger tr.now th a { color: var(--blue); text-decoration-color: currentColor; }
+  .peek { position: fixed; left: 0; top: 0; z-index: 5; width: 0; height: 0; margin: 0; pointer-events: none; visibility: hidden; transform: translate3d(var(--x, 0), var(--y, 0), 0) rotate(var(--r, 0deg)); transition: visibility 0s .22s; }
+  .peek img + img { display: block; }
+  .peek img { position: absolute; bottom: 0; left: -125px; width: 250px; max-width: none; border: 5px solid #FFFFFF; border-radius: 4px; box-shadow: 0 16px 36px rgb(15 23 42 / .2), 0 2px 6px rgb(15 23 42 / .12); opacity: 0; transform: translateY(70px) scale(.6); transition: transform .22s ease-in, opacity .16s ease-in; }
+  .peek img:first-child { left: -195px; z-index: 1; width: 390px; }
+  .now .peek { visibility: visible; transition-delay: 0s; }
+  .now .peek img { opacity: 1; transition: transform .62s cubic-bezier(.2, 1.55, .35, 1), opacity .12s ease-out; }
+  .now .peek img:nth-child(1) { transform: rotate(-2deg); }
+  .now .peek img:nth-child(2) { transform: translate(-212px, -44px) rotate(-11deg); transition-delay: .06s; }
+  .now .peek img:nth-child(3) { transform: translate(212px, -66px) rotate(9deg); transition-delay: .11s; }
+  .now:nth-child(even) .peek img:nth-child(1) { transform: rotate(2.5deg); }
+  .now:nth-child(even) .peek img:nth-child(2) { transform: translate(-208px, -70px) rotate(-8deg); }
+  .now:nth-child(even) .peek img:nth-child(3) { transform: translate(214px, -38px) rotate(12deg); }
+}
+
+/* Philosophy: a ruled list */
+.rules { margin-top: 48px; display: grid; grid-template-columns: subgrid; }
+.rules > div { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding-block: 20px 22px; border-top: 1px solid var(--rule); align-items: baseline; }
+.rules h3 { grid-column: 1 / span 4; }
+.rules p { grid-column: 5 / -1; color: var(--slate); }
+.quote { margin-top: 24px; padding-top: 56px; border-top: 1px solid var(--rule); }
+.quote blockquote p:first-child { max-width: 24em; font-size: clamp(1.5rem, 2.75vw, 2.375rem); line-height: 1.24; letter-spacing: -.016em; }
+.quote blockquote p + p { margin-top: 20px; max-width: 34em; font-family: var(--sans); font-size: clamp(1.0625rem, 1.35vw, 1.1875rem); line-height: 1.6; color: var(--slate); text-wrap: pretty; }
+.quote figcaption { margin-top: 20px; font-weight: 600; font-size: 1rem; }
+
+/* Clients: ruled grid */
+.logos { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; border-top: 1px solid var(--rule); }
+.logos li { display: grid; place-items: center; height: 136px; border-bottom: 1px solid var(--rule); }
+.logos li:not(:nth-child(3n+1)) { border-left: 1px solid var(--rule); }
+.logos img { max-width: none; width: calc(var(--w) * var(--k, 1)); height: auto; filter: brightness(0); opacity: .86; }
+.logos .mark { aspect-ratio: 326 / 341; object-fit: cover; object-position: 0 50%; } /* the file also holds the tagline; show the mark only */
+.logos .own { filter: none; }
+
+/* Contact */
+.contact .intro + .intro { margin-top: 10px; }
+.contact .button { margin-top: 32px; }
+
+/* Footer */
+.foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: baseline; margin-inline: var(--edge); padding-block: 26px 36px; border-top: 1px solid var(--ink); font-size: 1rem; }
+.foot .name { grid-column: 1 / span 3; }
+.foot .name b { display: block; font-weight: 600; }
+.foot .line { grid-column: 4 / span 4; font-family: var(--serif); font-size: 1.25rem; letter-spacing: -.01em; }
+.foot ul { grid-column: 8 / span 3; display: flex; gap: 28px; }
+.foot li a { display: inline-block; padding-block: 8px; font-weight: 500; text-decoration: none; transition: color .15s ease; }
+.foot li a:hover { color: var(--blue); }
+.foot .copy { grid-column: 11 / -1; text-align: right; }
+.foot .name span, .foot .copy { color: var(--slate); }
+
+@media (max-width: 1099px) {
+  /* Label sits above its section; the table becomes stacked entries */
+  .label { grid-column: 1 / -1; padding: 0 0 12px; }
+  .body { grid-column: 1 / -1; }
+  .three > div { grid-column: span 4; }
+  .facts, .profile .body { grid-column: 1 / -1; grid-row: auto; }
+  .facts { padding: 0; margin-top: 44px; }
+  .facts div { display: grid; grid-template-columns: 6rem 1fr; column-gap: var(--gap); padding-block: 12px; align-items: baseline; }
+  .facts div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .rules h3 { grid-column: 1 / span 5; }
+  .rules p { grid-column: 6 / -1; }
+
+  .ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ledger tr { display: block; }
+  .ledger tbody tr { padding-block: 24px 26px; }
+  .ledger tbody th { display: block; margin-bottom: 14px; font-size: 1.625rem; }
+  .ledger td { display: block; position: relative; padding: 5px 0 5px calc(6rem + var(--gap)); }
+  .ledger td::before { content: attr(data-label); position: absolute; left: 0; color: var(--ink); font-weight: 600; }
+  .ledger .strong { color: var(--slate); }
+  .foot .name { grid-column: 1 / span 5; }
+  .foot .line { grid-column: 6 / -1; }
+  .foot ul { grid-column: 1 / span 5; margin-top: 16px; }
+  .foot .copy { grid-column: 6 / -1; text-align: left; }
+}
+@media (max-width: 700px) {
+  .three > div, .rules h3, .rules p { grid-column: 1 / -1; }
+  .three > div + div { margin-top: 36px; }
+  .four { grid-template-columns: 1fr; }
+  .four > div { padding-block: 20px 28px; }
+  .four > div:nth-child(3) { padding-bottom: 28px; }
+  .rules p { margin-top: 6px; }
+  .three, .four, .rules { margin-top: 40px; }
+  .quote { padding-top: 40px; }
+  .logos { --k: .58; }
+  .logos li { height: 104px; }
+  .foot { row-gap: 14px; }
+  .foot .name, .foot .line, .foot ul, .foot .copy { grid-column: 1 / -1; margin: 0; }
+}
+@media (max-width: 599px) {
+  .head { padding-block: 10px; gap: 12px; }
+  .logo img { height: 19px; }
+  .nav { gap: 13px; }
+  .nav a { font-size: .84375rem; }
+  .actions { gap: 12px 22px; margin-top: 28px; }
+  .button { padding-inline: 22px; }
+}
+@media (max-width: 359px) {
+  .logo img { height: 16px; }
+  .head { gap: 6px; }
+  .nav { gap: 8px; }
+  .nav a { font-size: .8125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <a class="logo" href="#about"><img src="option-c/assets/logo.svg" width="241" height="42" alt="Oliver Bibby, home"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#about">Home</a>
+    <a href="#work">Case Studies</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="about" class="row profile">
+    <div class="body">
+      <h1>I’m Oliver&nbsp;Bibby.</h1>
+      <p class="lede">Melbourne-based experience leader connecting people, technology and strategy to create better digital experiences.</p>
+      <p>Great digital systems happen when clear project direction and empowered people move together.</p>
+      <div class="actions">
+        <a class="button" href="../contact.html">Get in Touch</a>
+        <a class="link" href="#work">Explore Case Studies</a>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>Title</dt><dd>Experience leader</dd></div>
+      <div><dt>Based in</dt><dd>Melbourne, Australia</dd></div>
+      <div><dt>Focus</dt><dd>UX strategy, service design, governance</dd></div>
+    </dl>
+  </section>
+
+  <section class="row" aria-labelledby="remit">
+    <p class="label">Remit</p>
+    <div class="body">
+      <h2 id="remit">Architecting systems that&nbsp;scale</h2>
+      <p class="intro">My role goes far beyond the screen. I partner closely with leadership, product managers, project managers and developers, turning complex, competing priorities into a single, connected vision.</p>
+      <div class="three">
+        <div>
+          <h3>Collaboration</h3>
+          <p>Bringing together users, executive stakeholders and engineering teams to <span class="nb">co-design</span> systems that are intuitive, accessible and high-performing.</p>
+          <ul><li>Workshops</li><li>User Research</li></ul>
+        </div>
+        <div>
+          <h3>Frameworks</h3>
+          <p>Defining robust design systems, governance and guidelines that align design and development cycles for ultimate consistency.</p>
+          <ul><li>Design Systems</li><li>Governance</li></ul>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <p>Mapping service workflows and data layers to optimise transactions, lower operational cost and improve overall customer journeys.</p>
+          <ul><li>Service Design</li><li>UX Strategy</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="lead">
+    <p class="label">How I lead</p>
+    <div class="body">
+      <h2 id="lead">From current state to future&nbsp;state</h2>
+      <p class="intro">True UX leadership isn’t just about designing systems. It’s about empowering and elevating the people who build them.</p>
+      <div class="four">
+        <div>
+          <h3>Today</h3>
+          <p>I map out where we are today, untangling <span class="nb">current-state</span> bottlenecks.</p>
+        </div>
+        <div>
+          <h3>Tomorrow</h3>
+          <p>I forecast where we need to be tomorrow, architecting <span class="nb">future-state</span> blueprints.</p>
+        </div>
+        <div>
+          <h3>Governance</h3>
+          <p>I establish the governance, design frameworks and best practices that allow enterprise platforms to scale seamlessly.</p>
+        </div>
+        <div>
+          <h3>People</h3>
+          <p>I manage project direction and team growth <span class="nb">hand-in-hand,</span> mentoring and upskilling UX designers so everyone has the clarity, capability and confidence to deliver their best work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="row" aria-labelledby="work-h">
+    <p class="label">Outcomes</p>
+    <div class="body">
+      <h2 id="work-h">Real problems, solved at&nbsp;scale</h2>
+    </div>
+
+    <table class="ledger" role="table" aria-labelledby="work-h">
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">Engagement</th><th role="columnheader" scope="col">Client</th><th role="columnheader" scope="col">Role</th><th role="columnheader" scope="col">Year</th><th role="columnheader" scope="col">Problem</th><th role="columnheader" scope="col">Outcome</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row"><span class="peek"><img src="option-c/assets/peek/ripple-1.jpg" width="900" height="506" alt=""><img src="option-c/assets/peek/ripple-2.jpg" width="600" height="337" alt=""><img src="option-c/assets/peek/ripple-3.jpg" width="600" height="337" alt=""></span><a href="../work/ripple-system.html">Ripple Extended Design System</a></th>
+          <td role="cell" data-label="Client">Victorian Department of Education</td>
+          <td role="cell" data-label="Role" class="strong">Design Lead</td>
+          <td role="cell" data-label="Year" class="num">2025</td>
+          <td role="cell" data-label="Problem">A large selection of new systems had to be designed and built faster than was previously possible, without losing quality.</td>
+          <td role="cell" data-label="Outcome" class="strong">UX designs and process flows moved from weeks and months to days.</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><span class="peek"><img src="option-c/assets/peek/connected-1.jpg" width="900" height="450" alt=""><img src="option-c/assets/peek/connected-2.jpg" width="600" height="300" alt=""><img src="option-c/assets/peek/connected-3.jpg" width="600" height="300" alt=""></span><a href="../work/connected-experience.html">The Connected Experience</a></th>
+          <td role="cell" data-label="Client">Victorian Department of Education</td>
+          <td role="cell" data-label="Role" class="strong">Design Strategy Lead</td>
+          <td role="cell" data-label="Year" class="num">2023–2024</td>
+          <td role="cell" data-label="Problem">Principals, teaching staff and citizens were spending excessive time navigating a fragmented digital ecosystem, with applications developed in silos.</td>
+          <td role="cell" data-label="Outcome" class="strong">Data and services brought together in a single, intuitive experience.</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><span class="peek"><img src="option-c/assets/peek/travel-1.jpg" width="900" height="567" alt=""><img src="option-c/assets/peek/travel-2.jpg" width="600" height="337" alt=""><img src="option-c/assets/peek/travel-3.jpg" width="600" height="337" alt=""></span><a href="../work/student-travel.html">Student Travel System</a></th>
+          <td role="cell" data-label="Client">Victorian Department of Education</td>
+          <td role="cell" data-label="Role" class="strong">Experience Lead</td>
+          <td role="cell" data-label="Year" class="num">2024</td>
+          <td role="cell" data-label="Problem">The legacy system was unstable during peak enrolment, hard to scale, and had problems that basic code updates could not resolve.</td>
+          <td role="cell" data-label="Outcome" class="strong">A resilient, scalable platform designed to replace an unstable legacy system.</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><span class="peek"><img src="option-c/assets/peek/wbl-1.jpg" width="900" height="506" alt=""><img src="option-c/assets/peek/wbl-2.jpg" width="600" height="337" alt=""><img src="option-c/assets/peek/wbl-3.jpg" width="600" height="337" alt=""></span><a href="../work/work-based-learning.html">Work-based Learning</a></th>
+          <td role="cell" data-label="Client">Victorian Department of Education</td>
+          <td role="cell" data-label="Role" class="strong">Lead Product Designer</td>
+          <td role="cell" data-label="Year" class="num">2023</td>
+          <td role="cell" data-label="Problem">Work experience across Victorian schools relied on fragmented, paper-based processes, with little visibility of student activity or <span class="nb">at-risk</span> workplaces.</td>
+          <td role="cell" data-label="Outcome" class="strong">200 schools onboarded within the first week of launch. Now live across Victoria.</td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row"><span class="peek"><img src="option-c/assets/peek/target-1.jpg" width="900" height="506" alt=""><img src="option-c/assets/peek/target-2.jpg" width="600" height="337" alt=""><img src="option-c/assets/peek/target-3.jpg" width="600" height="337" alt=""></span><a href="../work/target-microsite.html">Target Sustainability</a></th>
+          <td role="cell" data-label="Client">Target Australia</td>
+          <td role="cell" data-label="Role" class="strong">Digital Design Lead, AJF&nbsp;Partnership</td>
+          <td role="cell" data-label="Year" class="num">2023</td>
+          <td role="cell" data-label="Problem">With a huge spike in digital users, Target needed to show it was meeting customers’ need for better, deeper and more meaningful experiences.</td>
+          <td role="cell" data-label="Outcome" class="strong">A sustainability microsite developed and launched in a couple of weeks.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="row" aria-labelledby="principles">
+    <p class="label">Philosophy</p>
+    <div class="body">
+      <h2 id="principles">Design with principles</h2>
+      <p class="intro">Great systems aren’t just built; they are nurtured. My philosophy centres on creating structures that remain useful and respectful over decades.</p>
+      <div class="rules">
+        <div>
+          <h3>Integrity in Action</h3>
+          <p>Designing systems that present truth, respect data and empower direct human choice.</p>
+        </div>
+        <div>
+          <h3>Quiet Authority</h3>
+          <p>Using calm, intuitive visual flows that guide without demanding excessive user attention.</p>
+        </div>
+        <div>
+          <h3>Scalable Infrastructure</h3>
+          <p>Designing every system with its future growth and developer integration in mind.</p>
+        </div>
+      </div>
+      <figure class="quote">
+        <blockquote>
+          <p>The role of a design leader is not just to negotiate challenges, but to architect collaborative spaces where organisational consensus is reached.</p>
+          <p>In systems design, this means crafting frameworks and guidelines that are as humanly resilient as they are technically sound.</p>
+        </blockquote>
+        <figcaption>Oliver Bibby</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="clients">
+    <p class="label">Clients</p>
+    <div class="body">
+      <h2 id="clients">Trusted by leading organisations&nbsp;globally</h2>
+      <ul class="logos">
+        <li><img class="mark" src="option-c/assets/nestle.svg" alt="Nestlé" width="1316" height="341" style="--w:64px"></li>
+        <li><img src="option-c/assets/bupa.svg" alt="Bupa" width="63" height="28" style="--w:96px"></li>
+        <li><img src="option-c/assets/jeep.png" alt="Jeep" width="174" height="69" style="--w:71px"></li>
+        <li><img class="own" src="option-c/assets/specsavers.svg" alt="Specsavers" width="164" height="63" style="--w:171px"></li>
+        <li><img src="option-c/assets/officeworks.svg" alt="Officeworks" width="1728" height="355" style="--w:141px"></li>
+        <li><img src="option-c/assets/target.svg" alt="Target" width="251" height="251" style="--w:50px"></li>
+        <li><img src="option-c/assets/alfaromeo.svg" alt="Alfa Romeo" width="65" height="65" style="--w:64px"></li>
+        <li><img src="option-c/assets/victoria-education.png" alt="Victoria State Government, Education and Training" width="730" height="220" style="--w:162px"></li>
+        <li><img src="option-c/assets/telstra.png" alt="Telstra" width="112" height="128" style="--w:46px"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="row contact" aria-labelledby="contact">
+    <p class="label">Contact</p>
+    <div class="body">
+      <h2 id="contact">Have a complex system&nbsp;challenge?</h2>
+      <p class="intro">Whether you are launching a global design system, restructuring product architectures or looking for strategic leadership, let’s start a conversation.</p>
+      <p class="intro">I’m always available for a coffee to talk design systems, digital strategy or upskilling.</p>
+      <a class="button" href="../contact.html">Get in Touch</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="name"><b>Oliver Bibby</b> <span>Based in Melbourne, Australia.</span></p>
+  <p class="line">Let’s make something amazing.</p>
+  <ul>
+    <li><a href="#work">Case Studies</a></li>
+    <li><a href="../contact.html">Contact</a></li>
+  </ul>
+  <p class="copy">© Oliver Bibby</p>
+</footer>
+<script>
+{
+  // Hovering (or tabbing to) a project lifts its images over the row. The fan trails the cursor and tilts with speed.
+  // Without this script the table is still complete and every row still links.
+  const table = document.querySelector('.ledger'), body = table.tBodies[0];
+  const mouse = matchMedia('(hover: hover) and (pointer: fine)'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  let now = null, byKey = false, frame = 0, last = 0, x = 0, y = 0, tilt = 0, goalX = 0, goalY = 0;
+
+  const paint = () => {
+    body.style.setProperty('--x', x.toFixed(1) + 'px');
+    body.style.setProperty('--y', y.toFixed(1) + 'px');
+    body.style.setProperty('--r', tilt.toFixed(2) + 'deg');
+  };
+  const step = time => {
+    const dt = Math.min(.05, (time - last) / 1000), dx = goalX - x, dy = goalY - y;
+    last = time;
+    x += dx * (1 - Math.exp(-10 * dt));
+    y += dy * (1 - Math.exp(-10 * dt));
+    tilt += (clamp(dx * .07, -14, 14) - tilt) * (1 - Math.exp(-9 * dt));
+    paint();
+    frame = Math.abs(dx) + Math.abs(dy) + Math.abs(tilt) > .2 ? requestAnimationFrame(step) : 0;
+  };
+  // Sit just above the pointer so the row stays readable, or below it near the top of the window
+  const aim = (px, py) => {
+    const half = Math.min(355, innerWidth / 2), tall = 300;
+    goalX = clamp(px, half, innerWidth - half);
+    goalY = py - 26 < tall ? py + tall + 24 : py - 26;
+    if (calm.matches) { x = goalX; y = goalY; tilt = 0; paint(); }
+    else if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); }
+  };
+  const aimAtRow = row => { const b = row.getBoundingClientRect(); aim(b.left + b.width * .68, b.top + 18); };
+  const show = row => {
+    if (row === now) return;
+    if (!now) { x = goalX; y = goalY; tilt = 0; paint(); }
+    now?.classList.remove('now');
+    now = row;
+    row.classList.add('now');
+    table.classList.add('on');
+  };
+  const hide = () => { now?.classList.remove('now'); now = null; table.classList.remove('on'); };
+
+  body.addEventListener('pointermove', e => {
+    const row = e.target.closest('tr');
+    if (!row || !mouse.matches || e.pointerType === 'touch') return;
+    byKey = false;
+    if (!calm.matches || row !== now) aim(e.clientX, e.clientY);
+    show(row);
+  });
+  body.addEventListener('pointerover', e => {
+    const row = e.target.closest('tr');
+    if (row && now && row !== now && !byKey && e.pointerType !== 'touch') show(row);
+  });
+  body.addEventListener('pointerleave', hide);
+  body.addEventListener('focusin', e => {
+    if (!mouse.matches || !e.target.matches(':focus-visible')) return;
+    byKey = true;
+    aimAtRow(e.target.closest('tr'));
+    show(e.target.closest('tr'));
+  });
+  body.addEventListener('focusout', () => { if (byKey) hide(); });
+  addEventListener('scroll', () => { if (byKey && now) aimAtRow(now); }, { passive: true });
+}
+</script>
+</body>
+</html>

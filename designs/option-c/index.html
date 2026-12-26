@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Option C colours | Oliver Bibby</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: #FFFFFF; color: #1F2124; font: 500 15px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+header { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 20px; border-bottom: 1px solid #C9CBCE; }
+h1 { margin: 0; font-size: 15px; font-weight: 500; color: #55585D; }
+a { color: inherit; text-decoration: none; }
+nav { display: flex; gap: 6px; }
+nav a { display: flex; align-items: center; gap: 9px; min-height: 40px; padding: 0 18px 0 12px; border: 1px solid transparent; border-radius: 999px; }
+nav a:hover { background: #F1F1F2; }
+nav a[aria-current] { border-color: #1F2124; }
+nav i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); }
+#open { padding: 10px 0; color: #55585D; }
+#open:hover { color: #1F2124; text-decoration: underline; }
+a:focus-visible { outline: 3px solid #1F2124; outline-offset: 2px; }
+iframe { flex: 1; width: 100%; min-height: 0; border: 0; background: #FFFFFF; }
+@media (max-width: 720px) {
+  header { padding: 8px; }
+  h1, #open { display: none; }
+  nav { width: 100%; gap: 4px; }
+  nav a { flex: 1; justify-content: center; gap: 6px; padding: 0 4px; font-size: 14px; }
+  nav i { width: 14px; height: 14px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Option C colours</h1>
+  <nav aria-label="Colour variations">
+    <a href="../option-c.html" target="design" data-key="blue" style="--c:#0066FF" aria-current="page"><i></i>Blue</a>
+    <a href="midnight.html" target="design" data-key="midnight" style="--c:#14284D"><i></i>Midnight</a>
+    <a href="graphite.html" target="design" data-key="graphite" style="--c:#2A2D31"><i></i>Graphite</a>
+    <a href="petrol.html" target="design" data-key="petrol" style="--c:#0F3F4A"><i></i>Petrol</a>
+  </nav>
+  <a id="open" href="../option-c.html" target="_blank" rel="noopener">Open full page</a>
+</header>
+<iframe name="design" title="Design preview, Blue" src="../option-c.html"></iframe>
+<script>
+  // The links work without this script. It marks the current colour and remembers it in the address.
+  const tabs = [...document.querySelectorAll('nav a')], frame = document.querySelector('iframe'), open = document.getElementById('open');
+  const mark = tab => {
+    tabs.forEach(t => t === tab ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'));
+    open.href = tab.href;
+    frame.title = 'Design preview, ' + tab.textContent;
+    history.replaceState(null, '', '#' + tab.dataset.key);
+  };
+  tabs.forEach(t => t.addEventListener('click', () => mark(t)));
+  const start = tabs.find(t => '#' + t.dataset.key === location.hash);
+  if (start) { frame.src = start.href; mark(start); }
+</script>
+</body>
+</html>

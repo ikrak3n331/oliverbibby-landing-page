@@ -1,0 +1,74 @@
+/* Four hero directions, layered on /src/index2.css. Delete the ones you don't choose. */
+.support { max-width: 32em; margin-top: clamp(20px, 1.9vw, 28px); }
+button.button--line { border: 0; }
+.hero-1 .head, .hero-4 .head { position: relative; z-index: 1; }
+.statement h1, .credibility h1, .together h1 { font-size: clamp(2.375rem, 4.3vw, 4.25rem); line-height: 1.06; letter-spacing: -.026em; font-weight: 390; }
+.statement .actions, .together .actions, .credibility .actions { gap: 12px; }
+.statement + .row, .together + .row, .credibility + .row, .signature + .row { border-top: 0; }
+
+/* 1. Statement: the logo says the name, the headline says the value */
+.hero-1 { position: relative; }
+.statement { display: grid; align-items: center; min-height: min(calc(100svh - 86px), 760px); margin-inline: var(--edge); scroll-margin-top: 100px; }
+.statement__copy { width: min(100%, 50vw); max-width: 760px; padding-block: 24px 72px; }
+.statement__art { position: absolute; top: 0; right: 0; width: 38vw; height: min(100svh, 846px); object-fit: cover; object-position: 42% 50%; }
+.hero-1 .nav a { padding-inline: 12px; margin-right: -12px; }
+
+/* 2. Signature: no header. The name appears once, as the headline */
+.signature { margin-inline: var(--edge); padding-top: clamp(28px, 3.4vw, 52px); }
+.signature h1 { font-size: clamp(3.25rem, 10.4vw, 10rem); line-height: .95; letter-spacing: -.04em; white-space: nowrap; }
+.signature h1 span { color: var(--blue); }
+.signature__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; margin-top: clamp(18px, 2.2vw, 34px); }
+.signature .lede { margin: 0; font-size: clamp(1.3125rem, 1.95vw, 1.75rem); }
+.signature .actions { margin: 0; gap: 12px; }
+.signature .actions .link { margin-left: 14px; }
+.signature figure { margin-top: clamp(20px, 2.4vw, 36px); }
+.signature figure img { width: 100%; height: auto; }
+.signature figcaption { display: flex; justify-content: space-between; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--rule); font-weight: 500; }
+
+/* 3. Credibility: clients up front, and the picture is the play button */
+.credibility { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; margin-inline: var(--edge); padding-top: clamp(24px, 3vw, 44px); }
+.credibility__copy { grid-column: 1 / span 6; }
+.credibility h1 { font-size: clamp(2.375rem, 4.1vw, 4rem); }
+.poster { grid-column: 7 / -1; position: relative; display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden; border-radius: 2px; }
+.poster img { width: 100%; height: auto; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.poster:hover img { transform: scale(1.025); }
+.poster span { position: absolute; left: 0; bottom: 0; display: flex; align-items: center; padding: 14px 20px 14px 22px; background: #FFFFFF; border-radius: 0 2px 0 0; font-weight: 600; line-height: 1.3; transition: color .15s ease; }
+.poster:hover span { color: var(--blue); }
+.poster svg { margin: 0 10px 0 0; }
+.poster small { margin-left: 10px; font-size: .9375rem; font-weight: 400; color: var(--slate); }
+.proof { grid-column: 1 / -1; margin-top: clamp(36px, 4vw, 60px); padding-top: 18px; border-top: 1px solid var(--rule); }
+.proof h2 { font: 400 .9375rem/1.5 var(--sans); letter-spacing: 0; color: var(--slate); }
+.proof .logos { --k: .62; grid-template-columns: repeat(9, auto); justify-content: space-between; margin-top: 4px; border: 0; }
+.proof .logos li, .proof .logos li:not(:nth-child(3n+1)) { height: 84px; border: 0; }
+
+/* 4. People: the headline sits inside the picture */
+.hero-4 { position: relative; }
+.together { position: relative; display: grid; align-items: center; min-height: min(calc(100svh - 86px), 760px); padding-inline: var(--edge); overflow: hidden; margin-top: -86px; padding-top: 86px; }
+.together__art { --w: clamp(1120px, 100vw, 1600px); position: absolute; z-index: -1; top: 50%; left: calc(100vw - var(--edge) - .82 * var(--w)); width: var(--w); max-width: none; height: auto; transform: translateY(-50%); } /* the group's right edge lines up with the page margin */
+.together__copy { width: min(100%, 50vw); max-width: 720px; padding-block: 24px 60px; }
+
+@media (max-width: 1099px) {
+  .signature__row { grid-template-columns: 1fr; }
+  .credibility__copy, .poster { grid-column: 1 / -1; }
+  .poster { margin-top: 40px; }
+  .proof .logos { grid-template-columns: repeat(5, auto); }
+}
+@media (max-width: 899px) {
+  .statement, .together { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .statement__copy, .together__copy { width: 100%; padding-block: clamp(24px, 6vw, 48px) 36px; }
+  .statement__art { position: static; width: calc(100% + var(--edge) * 2); max-width: none; height: auto; aspect-ratio: 1.15; margin-inline: calc(var(--edge) * -1); object-position: 50% 62%; }
+  .together { margin-top: 0; padding-top: 0; }
+  .together picture { order: 2; margin-inline: calc(var(--edge) * -1); }
+  .together__art { position: static; width: 100%; transform: none; }
+  .signature figure { margin-inline: calc(var(--edge) * -1); }
+  .signature figcaption { margin-inline: var(--edge); }
+}
+@media (max-width: 599px) {
+  .statement h1, .together h1, .credibility h1 { font-size: clamp(2.125rem, 9.4vw, 2.625rem); text-wrap: wrap; }
+  .signature h1 { font-size: 16.4vw; }
+  .statement .button, .together .button, .signature .button { flex: 1 0 auto; padding-inline: 14px; text-align: center; }
+  .statement .actions, .together .actions, .signature .actions { gap: 10px; }
+  .signature .actions .link { margin-left: 0; }
+  .proof .logos { --k: .5; grid-template-columns: repeat(3, 1fr); }
+  .proof .logos li, .proof .logos li:not(:nth-child(3n+1)) { height: 68px; }
+}
