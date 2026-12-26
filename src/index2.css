@@ -190,34 +190,18 @@ html:has(.player[open]) { overflow: hidden; }
 .ledger tbody tr:last-child { padding-bottom: 0; }
 .ledger tbody th { font-family: var(--serif); font-size: 1.375rem; font-weight: 400; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
 .ledger tbody th a { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: #94A3B8; text-underline-offset: 5px; transition: color .15s ease, text-decoration-color .15s ease; }
-.ledger tbody th a:hover { color: var(--blue); text-decoration-color: currentColor; }
 .ledger td { color: var(--slate); }
 .ledger .strong { color: var(--ink); }
 .ledger .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* Project images. Touch screens: one image inside each entry.
-   Mouse and keyboard: a fan of three that springs up over the row and follows the cursor (script at the end) */
+/* The whole row is the link. Touch screens also get one picture inside each entry */
+.ledger tbody tr { position: relative; }
+.ledger tbody th a::after { content: ""; position: absolute; inset: 0; }
 .peek { display: block; max-width: 460px; margin-bottom: 18px; }
 .peek img { width: 100%; height: auto; }
-.peek img + img { display: none; }
-.ledger tbody tr { position: relative; }
-.ledger tbody th a::after { content: ""; position: absolute; inset: 0; } /* the whole row is the link */
-.ledger tbody :is(a, td), .ledger td::before { transition: color .2s ease, text-decoration-color .2s ease; }
 @media (hover: hover) and (pointer: fine) {
-  .ledger.on tbody tr:not(.now) :is(a, td), .ledger.on tbody tr:not(.now) td::before { color: #A3ADBB; text-decoration-color: #D5DBE3; }
-  .ledger tr.now th a { color: var(--blue); text-decoration-color: currentColor; }
-  .peek { position: fixed; left: 0; top: 0; z-index: 5; width: 0; height: 0; margin: 0; pointer-events: none; visibility: hidden; transform: translate3d(var(--x, 0), var(--y, 0), 0) rotate(var(--r, 0deg)); transition: visibility 0s .22s; }
-  .peek img + img { display: block; }
-  .peek img { position: absolute; bottom: 0; left: -125px; width: 250px; max-width: none; border: 5px solid #FFFFFF; border-radius: 4px; box-shadow: 0 16px 36px rgb(15 23 42 / .2), 0 2px 6px rgb(15 23 42 / .12); opacity: 0; transform: translateY(70px) scale(.6); transition: transform .22s ease-in, opacity .16s ease-in; }
-  .peek img:first-child { left: -195px; z-index: 1; width: 390px; }
-  .now .peek { visibility: visible; transition-delay: 0s; }
-  .now .peek img { opacity: 1; transition: transform .62s cubic-bezier(.2, 1.55, .35, 1), opacity .12s ease-out; }
-  .now .peek img:nth-child(1) { transform: rotate(-2deg); }
-  .now .peek img:nth-child(2) { transform: translate(-212px, -44px) rotate(-11deg); transition-delay: .06s; }
-  .now .peek img:nth-child(3) { transform: translate(212px, -66px) rotate(9deg); transition-delay: .11s; }
-  .now:nth-child(even) .peek img:nth-child(1) { transform: rotate(2.5deg); }
-  .now:nth-child(even) .peek img:nth-child(2) { transform: translate(-208px, -70px) rotate(-8deg); }
-  .now:nth-child(even) .peek img:nth-child(3) { transform: translate(214px, -38px) rotate(12deg); }
+  .peek { display: none; }
+  .ledger tr:hover th a { color: var(--blue); text-decoration-color: currentColor; }
 }
 
 /* Philosophy: a ruled list */
