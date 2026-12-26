@@ -1,160 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Student Travel System — Oliver Bibby</title>
-  <meta name="description" content="National infrastructure for fluid student mobility and eligibility." />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <script type="module" src="/src/main.ts"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Travel System | Oliver Bibby</title>
+<meta name="description" content="A resilient, scalable platform for school bus applications across rural and regional Victoria. Oliver Bibby was Experience Lead for the Victorian Department of Education.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&family=Source+Serif+4:opsz,wght@8..60,300..500&display=swap">
+<link rel="stylesheet" href="/src/index2.css">
+<link rel="stylesheet" href="/src/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="/src/page.ts"></script>
 </head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
 
-<body>
-
-  <!-- Decorative Glowing Background Mesh Blobs -->
-  <div class="mesh-bg">
-    <div class="blob blob--violet"></div>
-    <div class="blob blob--blue"></div>
-    <div class="blob blob--indigo"></div>
-  </div>
-
-  <!-- ── Floating Logo ── -->
-  <div class="logo-fixed">
-    <a href="/">
-      <img src="/logo.svg" alt="Oliver Logo" class="logo-img" />
-    </a>
-  </div>
-
-  <!-- ── Navigation (Floating Bottom Pill Dock) ── -->
-  <nav class="nav" id="redesign-nav">
-    <ul class="nav__links">
-      <li><a href="/#about" class="nav-link-item">Home</a></li>
-      <li><a href="/#work" class="nav-link-item active">Case Studies</a></li>
-      <li><a href="/contact.html" class="nav-link-item">Contact</a></li>
-    </ul>
+<!-- draft: these pages link to /index2.html. Change that to / when it becomes the homepage -->
+<header class="head show">
+  <a class="logo" href="/index2.html"><img src="/logo.svg" width="241" height="42" alt="Oliver Bibby, home"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/index2.html">Home</a>
+    <a href="/index2.html#work" aria-current="true">Case Studies</a>
+    <a href="/contact.html">Contact</a>
   </nav>
+</header>
 
-  <!-- ── Project Hero ── -->
-  <section class="section" style="padding-top: calc(var(--nav-height) + 60px); padding-bottom: 40px;">
-    <div class="container">
-      <div class="hero__inner" style="margin-bottom: 48px;">
-        <div class="hero__badge fade-up" style="margin-bottom: 16px;">
-          <span class="badge-dot"></span>
-          <span class="badge-text">Travel</span>
-        </div>
-        <h1 class="hero__headline h1 fade-up delay-1" style="margin-bottom: 0;">
-          Student Travel <span class="highlight-text font-serif">System</span>.
-        </h1>
-      </div>
-      <div class="fade-up delay-2" style="overflow: hidden; border-radius: 20px; border: 1px solid var(--card-border); box-shadow: 0 10px 35px rgba(0,0,0,0.3);">
-        <img src="/work/sts/sts1.jpg" alt="Student Travel System Hero"
-          style="width: 100%; height: auto; display: block;" />
-      </div>
+<main id="main">
+  <section class="row profile study" aria-labelledby="title">
+    <div class="body">
+      <h1 id="title">Student Travel&nbsp;System</h1>
+      <p class="lede">A resilient, scalable platform designed to replace an unstable legacy system.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Client</dt><dd>Victorian Department of Education</dd></div>
+      <div><dt>Role</dt><dd>Experience Lead</dd></div>
+      <div><dt>Timeline</dt><dd>4 months</dd></div>
+      <div><dt>Services</dt><dd>UI/UX, strategy</dd></div>
+    </dl>
+  </section>
+
+  <div class="cover">
+    <img src="/work/sts/sts1.jpg" alt="The Student Travel System homepage on desktop and mobile" width="1920" height="1210" fetchpriority="high">
+  </div>
+
+  <section class="row" aria-labelledby="context">
+    <h2 id="context">The Context</h2>
+    <div class="body prose">
+      <p>The Victorian Government is committed to ensuring equitable access to education through transport assistance programs for families in rural and regional Victoria. Central to this mission is the Student Travel Assistance System, which enables parents and carers to apply and manage school bus applications.</p>
     </div>
   </section>
 
-  <!-- ── Metadata Bar ── -->
-  <section
-    style="padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(17, 24, 39, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; text-align: left;">
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Client</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Dept of Education</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Role</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Experience Lead</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Timeline</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            4 Months</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Services</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--accent);">
-            UI/UX, Strategy</p>
-        </div>
-      </div>
+  <section class="row" aria-labelledby="task">
+    <h2 id="task">The Task</h2>
+    <div class="body prose">
+      <p>The legacy Student Travel System contained a set of problems which could not be resolved through basic code updates. Key challenges included recurring system instability during peak enrolment windows, a lack of transparency in tracking student offers and acceptances, and insufficient reporting capabilities for data-driven decision-making.</p>
+      <p>Furthermore, the custom-coded architecture hindered the Department’s ability to implement critical updates or scale the platform to meet evolving service demands.</p>
     </div>
   </section>
 
-  <!-- ── Content Framework ── -->
-  <section class="section">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr; gap: 80px; max-width: 900px; margin: 0 auto;">
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Context</h2>
-          <p class="lead">The Victorian Government is committed to ensuring equitable access to education through
-            transport assistance programs for families in rural and regional Victoria. Central to this mission is the
-            Student Travel Assistance System, which enables parents and carers to apply and manage school Bus
-            applications.</p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Task</h2>
-          <p class="lead">The legacy Student Travel System contained a set of problems which could not be resolved
-            through basic code updates. Key challenges included recurring system instability during peak enrollment
-            windows, a lack of transparency in tracking student offers and acceptances, and insufficient reporting
-            capabilities for data-driven decision-making. Furthermore, the custom-coded architecture hindered the
-            Department’s ability to implement critical updates or scale the platform to meet evolving service demands.
-          </p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Strategy</h2>
-          <p class="lead">Following a Strategic Discovery phase aimed at defining a feasible solution, I joined the
-            project during the Detailed Design stage to lead the transition from concept to capability. My approach
-            centered on a human-centered design methodology, conducting extensive user interviews and usability
-            testing to bridge the gap between technical requirements and user needs. By collaborating closely with the
-            leadership team, I ensured the system’s architecture was fine-tuned to align with both departmental
-            strategic objectives and the everyday realities of Victorian families.</p>
-        </div>
-        <!--
-        <div class="fade-up">
-          <blockquote style="font-family: 'Newsreader', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-style: italic; color: var(--accent); border-left: 3px solid #0066FF; padding-left: 32px; margin: 40px 0;">
-            "Simplicity in the interface masks the complex governance of a national eligibility framework."
-          </blockquote>
-        </div>-->
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Impact</h2>
-          <p class="lead">Scheduled for a statewide launch in June, the new Student Travel System has already reached
-            critical milestones in resolving the functional and technical deficiencies of its predecessor. The
-            modernised platform delivers a resilient, scalable, and user-centric solution that streamlines government
-            service delivery and enhances the experience for thousands of families across regional Victoria.</p>
-        </div>
-
-      </div>
+  <section class="row" aria-labelledby="strategy">
+    <h2 id="strategy">The Strategy</h2>
+    <div class="body prose">
+      <p>Following a Strategic Discovery phase aimed at defining a feasible solution, I joined the project during the Detailed Design stage to lead the transition from concept to capability. My approach centred on a human-centred design methodology, conducting extensive user interviews and usability testing to bridge the gap between technical requirements and user needs.</p>
+      <p>By collaborating closely with the leadership team, I ensured the system’s architecture was fine-tuned to align with both departmental strategic objectives and the everyday realities of Victorian families.</p>
+      <img src="/work/sts/flow.png" alt="The application flow, from landing page and login through to eligibility and submission" width="1092" height="319" loading="lazy">
     </div>
   </section>
 
-  <!-- ── Gallery ── -->
-  <section class="section" style="background: rgba(17, 24, 39, 0.2); border-top: 1px solid rgba(255, 255, 255, 0.05);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr; gap: 48px; max-width: 900px; margin: 0 auto;">
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/sts/flow.png" alt="Student Travel System Flow Diagram" style="width: 100%; height: auto;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/sts/sts2.jpg" alt="Student Travel System Details 02" style="width: 100%; height: auto;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/sts/sts3.jpg" alt="Student Travel System Details 03" style="width: 100%; height: auto;" />
-        </div>
-      </div>
+  <section class="row" aria-labelledby="impact">
+    <h2 id="impact">The Impact</h2>
+    <div class="body prose impact">
+      <p>Scheduled for a statewide launch in June, the new Student Travel System has already reached critical milestones in resolving the functional and technical deficiencies of its predecessor.</p>
+      <p>The modernised platform delivers a resilient, scalable and user-centric solution that streamlines government service delivery and enhances the experience for thousands of families across regional Victoria.</p>
     </div>
   </section>
 
+  <div class="shots">
+    <img src="/work/sts/sts2.jpg" alt="The login page on desktop and mobile" width="1920" height="1080" loading="lazy">
+    <img src="/work/sts/sts3.jpg" alt="The dashboard on desktop and mobile, showing application types, cancellations and the waitlist" width="1920" height="1080" loading="lazy">
+  </div>
 
+  <nav class="row next" aria-labelledby="next">
+    <p class="label" id="next">Next case study</p>
+    <div class="body"><a href="/work/work-based-learning.html">Work-based Learning</a></div>
+  </nav>
+</main>
 
-
+<footer class="foot">
+  <p class="name"><b>Oliver Bibby</b> <span>Based in Melbourne, Australia.</span></p>
+  <p class="line">Let’s make something amazing.</p>
+  <ul>
+    <li><a href="/index2.html#work">Case Studies</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <p class="copy">© Oliver Bibby</p>
+</footer>
 
 </body>
-
 </html>

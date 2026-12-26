@@ -1,169 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Connected Experience — Oliver Bibby</title>
-  <meta name="description" content="Strategic digital transformation for the Department of Education." />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <script type="module" src="/src/main.ts"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Connected Experience | Oliver Bibby</title>
+<meta name="description" content="How design strategy brought data and services for Victorian schools together in a single, intuitive experience. Led by Oliver Bibby for the Victorian Department of Education.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&family=Source+Serif+4:opsz,wght@8..60,300..500&display=swap">
+<link rel="stylesheet" href="/src/index2.css">
+<link rel="stylesheet" href="/src/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="/src/page.ts"></script>
 </head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
 
-<body>
-
-  <!-- Decorative Glowing Background Mesh Blobs -->
-  <div class="mesh-bg">
-    <div class="blob blob--violet"></div>
-    <div class="blob blob--blue"></div>
-    <div class="blob blob--indigo"></div>
-  </div>
-
-  <!-- ── Floating Logo ── -->
-  <div class="logo-fixed">
-    <a href="/">
-      <img src="/logo.svg" alt="Oliver Logo" class="logo-img" />
-    </a>
-  </div>
-
-  <!-- ── Navigation (Floating Bottom Pill Dock) ── -->
-  <nav class="nav" id="redesign-nav">
-    <ul class="nav__links">
-      <li><a href="/#about" class="nav-link-item">Home</a></li>
-      <li><a href="/#work" class="nav-link-item active">Case Studies</a></li>
-      <li><a href="/contact.html" class="nav-link-item">Contact</a></li>
-    </ul>
+<!-- draft: these pages link to /index2.html. Change that to / when it becomes the homepage -->
+<header class="head show">
+  <a class="logo" href="/index2.html"><img src="/logo.svg" width="241" height="42" alt="Oliver Bibby, home"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/index2.html">Home</a>
+    <a href="/index2.html#work" aria-current="true">Case Studies</a>
+    <a href="/contact.html">Contact</a>
   </nav>
+</header>
 
-  <!-- ── Project Hero ── -->
-  <section class="section" style="padding-top: calc(var(--nav-height) + 60px); padding-bottom: 40px;">
-    <div class="container">
-      <div class="hero__inner" style="margin-bottom: 48px;">
-        <div class="hero__badge fade-up" style="margin-bottom: 16px;">
-          <span class="badge-dot"></span>
-          <span class="badge-text">Strategy</span>
-        </div>
-        <h1 class="hero__headline h1 fade-up delay-1" style="margin-bottom: 0;">
-          The Connected <span class="highlight-text font-serif">Experience</span>.
-        </h1>
-      </div>
-      <div class="fade-up delay-2" style="overflow: hidden; border-radius: 20px; border: 1px solid var(--card-border); box-shadow: 0 10px 35px rgba(0,0,0,0.3);">
-        <img src="/work/connected/Connected-Experience-1-Department-of-Education.jpg" alt="Connected Experience Hero"
-          style="width: 100%; height: auto; display: block;" />
-      </div>
+<main id="main">
+  <section class="row profile study" aria-labelledby="title">
+    <div class="body">
+      <h1 id="title">The Connected&nbsp;Experience</h1>
+      <p class="lede">Data and services brought together in a single, intuitive experience.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Client</dt><dd>Victorian Department of Education</dd></div>
+      <div><dt>Role</dt><dd>Design Strategy Lead</dd></div>
+      <div><dt>Timeline</dt><dd>2023–2024</dd></div>
+      <div><dt>Services</dt><dd>Service design, strategy</dd></div>
+    </dl>
+  </section>
+
+  <div class="cover">
+    <img src="/work/connected/Connected-Experience-1-Department-of-Education.jpg" alt="The Connected Experience on a phone, greeting a parent with an enrolment update and new opportunities" width="1280" height="640" fetchpriority="high">
+  </div>
+
+  <section class="row" aria-labelledby="context">
+    <h2 id="context">The Context</h2>
+    <div class="body prose">
+      <p>The Connected Experience brings together data and digital experiences to reimagine new ways for Victorian school staff and families to interact with the Department of Education.</p>
+      <p>Our approach was grounded in understanding end-to-end service journeys while aligning to organisational capabilities and constraints, ensuring every design decision responded to the administrative and compliance burden and the complexity of our fragmented technological landscape.</p>
     </div>
   </section>
 
-  <!-- ── Metadata Bar ── -->
-  <section
-    style="padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(17, 24, 39, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; text-align: left;">
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Brand</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Dept of Education</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Role</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Design Strategy Lead</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Timeline</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            2023-2024</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Services</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--accent);">
-            Service Design / Strategy</p>
-        </div>
-      </div>
+  <section class="row" aria-labelledby="task">
+    <h2 id="task">The Task</h2>
+    <div class="body prose">
+      <p>Schools operate in a climate of growing regulatory burden which is increasing administrative and compliance workload. Principals, teaching staff and citizens spend excessive time navigating a fragmented digital ecosystem, with multiple applications developed in silos across business units.</p>
+      <p>The Connected Experience seeks to address this by making sense of this complexity. Rather than replacing legacy systems, we aimed to reduce complexity by designing for coherence across systems and surfacing the most relevant information and tasks at the right time.</p>
     </div>
   </section>
 
-  <!-- ── Content Framework ── -->
-  <section class="section">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr; gap: 80px; max-width: 900px; margin: 0 auto;">
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Context</h2>
-          <p class="lead">The Connected Experience brings together data and digital experiences to reimagine new ways for Victorian school staff and families to interact with the Department of Education. 
-
-            <br><br>Our approach was grounded in understanding end-to-end service journeys while aligning to organisational capabilities and constraints, ensuring every design decision responded to the administrative and compliance burden and the complexity of our fragmented technological landscape.
-          </p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Task</h2>
-          <p class="lead">Schools operate in a climate of growing regulatory burden which is increasing administrative and compliance workload. Principals, teaching staff and citizens spend excessive time navigating a fragmented digital ecosystem, with multiple applications developed in silos across business units.
-            
-            <br><br>The Connected Experience seeks to address this by making sense of this complexity. Rather than replacing legacy systems, we aimed to reduce complexity by designing for coherence across systems and surfacing the most relevant information and tasks at the right time.
-          </p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Strategy</h2>
-          <p class="lead">A human-centred, design thinking process was applied to chart a strategic path forward. The team began by conducting discovery research, systems mapping and service blueprinting across policy, operational and program services. This surfaced a clear picture of systemic pain points and duplicated effort.
-          </p>
-          
-
-
-          <p class="lead">Through iterative prototyping and testing, designers, architects and product leads developed future-state concepts that consolidated interactions into a role-based portal view. These prototypes illustrated how data, workflow automation and service touchpoints could be combined to reduce cognitive load and operational friction.
-          </p>
-        </div>
-
-        <div class="fade-up text-center">
-          <blockquote
-            style="font-family: 'Newsreader', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-style: italic; color: var(--accent); border-left: 3px solid var(--highlight); padding-left: 32px; margin: 40px 0;">
-            "Ultimately, the project demonstrated how design strategy can turn complexity into clarity – and shift a system from reactive delivery to purposeful, human-centred innovation."
-          </blockquote>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Impact</h2>
-          <p class="lead">The project resulted in a scalable, modular platform that reduces duplication and enhances user trust. By consolidating access to data and services into a single, intuitive experience, the project is expected to significantly reduce administrative burden across Victoria’s schools, improving staff wellbeing and increasing engagement with government systems.
-            
-            <br><br>It sets a new benchmark by demonstrating how design strategy can transform siloed government services into connected, human-centred ecosystems.
-          </p>
-        </div>
-
-      </div>
+  <section class="row" aria-labelledby="strategy">
+    <h2 id="strategy">The Strategy</h2>
+    <div class="body prose">
+      <p>A human-centred, design thinking process was applied to chart a strategic path forward. The team began by conducting discovery research, systems mapping and service blueprinting across policy, operational and program services. This surfaced a clear picture of systemic pain points and duplicated effort.</p>
+      <p>Through iterative prototyping and testing, designers, architects and product leads developed <span class="nb">future-state</span> concepts that consolidated interactions into a role-based portal view. These prototypes illustrated how data, workflow automation and service touchpoints could be combined to reduce cognitive load and operational friction.</p>
+      <img src="/work/connected/Connected-Experience-8-Department-of-Education.jpg" alt="Our approach: photos of the team’s co-design workshops, with walls of sticky notes and prototypes" width="1280" height="640" loading="lazy">
     </div>
   </section>
 
-  <!-- ── Gallery ── -->
-  <section class="section" style="background: rgba(17, 24, 39, 0.2); border-top: 1px solid rgba(255, 255, 255, 0.05);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr; gap: 48px; max-width: 900px; margin: 0 auto;">
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/connected/Connected-Experience-2-Department-of-Education.jpg" alt="Connected Experience Case Study 01"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/connected/Connected-Experience-3-Department-of-Education.jpg" alt="Connected Experience Case Study 02"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/connected/Connected-Experience-4-Department-of-Education.jpg" alt="Connected Experience Case Study 03"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/connected/Connected-Experience-5-Department-of-Education.jpg" alt="Connected Experience Case Study 04"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/connected/Connected-Experience-8-Department-of-Education.jpg" alt="Connected Experience Case Study 05"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-      </div>
+  <figure class="row said">
+    <blockquote class="body"><p>Ultimately, the project demonstrated how design strategy can turn complexity into clarity, and shift a system from reactive delivery to purposeful, human-centred innovation.</p></blockquote>
+  </figure>
+
+  <section class="row" aria-labelledby="impact">
+    <h2 id="impact">The Impact</h2>
+    <div class="body prose impact">
+      <p>The project resulted in a scalable, modular platform that reduces duplication and enhances user trust.</p>
+      <p>By consolidating access to data and services into a single, intuitive experience, the project is expected to significantly reduce administrative burden across Victoria’s schools, improving staff wellbeing and increasing engagement with government systems.</p>
+      <p>It sets a new benchmark by demonstrating how design strategy can transform siloed government services into connected, human-centred ecosystems.</p>
     </div>
   </section>
 
+  <div class="shots">
+    <img src="/work/connected/Connected-Experience-2-Department-of-Education.jpg" alt="What is it? A diagram of separate systems feeding a shared data cloud and one connected experience" width="1280" height="640" loading="lazy">
+    <img src="/work/connected/Connected-Experience-3-Department-of-Education.jpg" alt="Who is it for? Families, school admin, leadership and teachers, mapped to the services they use" width="1280" height="640" loading="lazy">
+    <img src="/work/connected/Connected-Experience-4-Department-of-Education.jpg" alt="How it works: enrolling a child in school leads on to bus transport and other support services" width="1280" height="640" loading="lazy">
+    <img src="/work/connected/Connected-Experience-5-Department-of-Education.jpg" alt="What it means for school staff: a principal receives a wellbeing alert and a student is connected to support" width="1280" height="640" loading="lazy">
+  </div>
 
+  <nav class="row next" aria-labelledby="next">
+    <p class="label" id="next">Next case study</p>
+    <div class="body"><a href="/work/student-travel.html">Student Travel System</a></div>
+  </nav>
+</main>
+
+<footer class="foot">
+  <p class="name"><b>Oliver Bibby</b> <span>Based in Melbourne, Australia.</span></p>
+  <p class="line">Let’s make something amazing.</p>
+  <ul>
+    <li><a href="/index2.html#work">Case Studies</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <p class="copy">© Oliver Bibby</p>
+</footer>
 
 </body>
-
 </html>

@@ -1,239 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Target Sustainability Microsite — Oliver Bibby</title>
-  <meta name="description" content="Strategic digital transformation for national industry leaders." />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <script type="module" src="/src/main.ts"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target Sustainability | Oliver Bibby</title>
+<meta name="description" content="A sustainability microsite for Target Australia, developed and launched in a couple of weeks. Oliver Bibby was Digital Design Lead at AJF Partnership.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&family=Source+Serif+4:opsz,wght@8..60,300..500&display=swap">
+<link rel="stylesheet" href="/src/index2.css">
+<link rel="stylesheet" href="/src/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="/src/page.ts"></script>
 </head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
 
-<body>
-
-  <!-- Decorative Glowing Background Mesh Blobs -->
-  <div class="mesh-bg">
-    <div class="blob blob--violet"></div>
-    <div class="blob blob--blue"></div>
-    <div class="blob blob--indigo"></div>
-  </div>
-
-  <!-- ── Floating Logo ── -->
-  <div class="logo-fixed">
-    <a href="/">
-      <img src="/logo.svg" alt="Oliver Logo" class="logo-img" />
-    </a>
-  </div>
-
-  <!-- ── Navigation (Floating Bottom Pill Dock) ── -->
-  <nav class="nav" id="redesign-nav">
-    <ul class="nav__links">
-      <li><a href="/#about" class="nav-link-item">Home</a></li>
-      <li><a href="/#work" class="nav-link-item active">Case Studies</a></li>
-      <li><a href="/contact.html" class="nav-link-item">Contact</a></li>
-    </ul>
+<!-- draft: these pages link to /index2.html. Change that to / when it becomes the homepage -->
+<header class="head show">
+  <a class="logo" href="/index2.html"><img src="/logo.svg" width="241" height="42" alt="Oliver Bibby, home"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/index2.html">Home</a>
+    <a href="/index2.html#work" aria-current="true">Case Studies</a>
+    <a href="/contact.html">Contact</a>
   </nav>
+</header>
 
-  <!-- ── Project Hero ── -->
-  <section class="section" style="padding-top: calc(var(--nav-height) + 60px); padding-bottom: 40px;">
-    <div class="container">
-      <div class="hero__inner" style="margin-bottom: 48px;">
-        <div class="hero__badge fade-up" style="margin-bottom: 16px;">
-          <span class="badge-dot"></span>
-          <span class="badge-text">Environment</span>
-        </div>
-        <h1 class="hero__headline h1 fade-up delay-1" style="margin-bottom: 0;">
-          Target <span class="highlight-text font-serif">Sustainability</span>.
-        </h1>
-      </div>
-      <div class="fade-up delay-2" style="overflow: hidden; border-radius: 20px; border: 1px solid var(--card-border); box-shadow: 0 10px 35px rgba(0,0,0,0.3);">
-        <img src="/work/comp/1.jpg" alt="Target Sustainability Hero"
-          style="width: 100%; height: auto; display: block;" />
-      </div>
+<main id="main">
+  <section class="row profile study" aria-labelledby="title">
+    <div class="body">
+      <h1 id="title">Target Sustainability</h1>
+      <p class="lede">A sustainability microsite developed and launched in a couple of weeks.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Client</dt><dd>Target Australia</dd></div>
+      <div><dt>Role</dt><dd>Digital&nbsp;Design&nbsp;Lead, AJF&nbsp;Partnership</dd></div>
+      <div><dt>Timeline</dt><dd>2023</dd></div>
+      <div><dt>Services</dt><dd>UX, UI, strategy</dd></div>
+    </dl>
+  </section>
+
+  <div class="cover">
+    <img src="/work/comp/1.jpg" alt="The Better Target microsite homepage on a tablet, headed Making Better Products" width="1920" height="1080" fetchpriority="high">
+  </div>
+
+  <section class="row" aria-labelledby="context">
+    <h2 id="context">The Context</h2>
+    <div class="body prose">
+      <p>Whilst working as the Digital Design Lead for the creative agency AJF Partnership, I worked with a huge range of Australia’s largest brands to produce innovative digital solutions, plus TV advertising and digital/hard-copy marketing material.</p>
+      <p>During this time I worked on a variety of projects for Target, one of Australia’s largest retailers, with over 300 stores nationwide.</p>
     </div>
   </section>
 
-  <!-- ── Metadata Bar ── -->
-  <section
-    style="padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(17, 24, 39, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; text-align: left;">
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Brand</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Target Australia</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Role</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Digital Design Lead</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Timeline</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            2023</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Services</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--accent);">
-            UX / UI / Strategy</p>
-        </div>
-      </div>
+  <section class="row" aria-labelledby="task">
+    <h2 id="task">The Task</h2>
+    <div class="body prose">
+      <p>With a recent huge spike in digital users to the Target website, they required a digital portal that showcased that they had aligned to customers’ new need for better, deeper, more meaningful and convenient experiences.</p>
     </div>
   </section>
 
-  <!-- ── Content Framework ── -->
-  <section class="section">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr; gap: 80px; max-width: 900px; margin: 0 auto;">
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Context</h2>
-          <p class="lead">Whilst working as the Digital Design lead for the Creative Agency AJF Partnership, I worked
-            with a huge range of Australia's largest brands to produce innovative digital solutions, plus TV advertising
-            and digital/hard-copy marketing material.
-
-            <br><br>During this time I worked on a variety of projects for Target, one
-            of Australia's largest retailers, with over 300 stores nationwide.
-
-          </p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Task</h2>
-          <p class="lead">With a recent huge spike in digital users to the Target website, they required a digital
-            portal that showcased that they had aligned to customers new need for better, deeper, more meaningful and
-            convenient experiences.</p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Strategy</h2>
-          <p class="lead">After careful user and client analysis, we decided this should take the form of a microsite
-            that covered such
-            topics as sustainability, the future, and product testing.
-
-
-            <br><br>
-            The process began with data analysis, understanding the audience, competitior analysis of similar content
-            and
-            interactive workshops.
-            <br><br>
-            As part of the microsite build I applied new, more modern colours, font styles and layouts. These were
-            aligned to the newly launched brand guidelines. I then developed a Design System in Figma that applied
-            these new Design Priciples that were previously only defined           <!-- ── Process Diagram ── -->
-          <div
-            style="background: rgba(17, 24, 39, 0.4); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 40px 48px; margin: 48px 0; display: flex; flex-direction: column; gap: 32px;">
-
-            <div>
-              <p
-                style="font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--highlight); margin-bottom: 16px;">
-                Planning</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">User
-                  Interviews</span>
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">Data
-                  Analysis</span>
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">Client
-                  Workshops</span>
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">Competitor
-                  Analysis</span>
-              </div>
-            </div>
-
-            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 32px;">
-              <p
-                style="font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--highlight); margin-bottom: 16px;">
-                Design</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">Personas</span>
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">User
-                  Journeys</span>
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">Design
-                  System Creation</span>
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">Copywriting</span>
-              </div>
-            </div>
-
-            <div style="border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 32px;">
-              <p
-                style="font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--highlight); margin-bottom: 16px;">
-                Build</p>
-              <div style="display: flex; flex-wrap: wrap; gap: 10px;">
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">Wireframes</span>
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">Prototypes</span>
-                <span
-                  style="font-family: var(--font-sans); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255, 255, 255, 0.03); color: var(--text-color); padding: 10px 20px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.08);">Developer
-                  Support</span>
-              </div>
-            </div>
-
-          </div>
-
-          <p class="lead">
-
-
-
-
-            Personas, user journeys, wireframes and prototypes were
-            created, and copywriters activated. Finally relevant video and imagery was sourced. We then moved to build
-            where the Design System was utilised by the developers to streamline development.</p>
-        </div>
-
-        <div class="fade-up text-center">
-          <blockquote
-            style="font-family: 'Newsreader', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-style: italic; color: var(--accent); border-left: 3px solid var(--highlight); padding-left: 32px; margin: 40px 0;">
-            "The Better Target microsite shows customers we’re on a journey to improve people, processes and the
-            environment together."
-          </blockquote>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Impact</h2>
-          <p class="lead">The Better Target microsite was developed and launched over just a couple of weeks and
-            perfectly aligned
-            with all stakeholders needs and requirements. The site also received signifcant visitors and ensured the
-            Target brand
-            clearly showcased their desire to be a better, more sustainable and responsible company, built for the
-            future.</p>
-        </div>
-
+  <section class="row" aria-labelledby="strategy">
+    <h2 id="strategy">The Strategy</h2>
+    <div class="body prose">
+      <p>After careful user and client analysis, we decided this should take the form of a microsite that covered such topics as sustainability, the future and product testing.</p>
+      <p>The process began with data analysis, understanding the audience, competitor analysis of similar content and interactive workshops.</p>
+      <p>As part of the microsite build I applied new, more modern colours, font styles and layouts. These were aligned to the newly launched brand guidelines. I then developed a Design System in Figma that applied these new Design Principles that were previously only defined in PDF format.</p>
+      <div class="rules">
+        <div><h3>Planning</h3><ul class="tags"><li>User Interviews</li><li>Data Analysis</li><li>Client Workshops</li><li>Competitor Analysis</li></ul></div>
+        <div><h3>Design</h3><ul class="tags"><li>Personas</li><li>User Journeys</li><li>Design System Creation</li><li>Copywriting</li></ul></div>
+        <div><h3>Build</h3><ul class="tags"><li>Wireframes</li><li>Prototypes</li><li>Developer Support</li></ul></div>
       </div>
+      <p>Personas, user journeys, wireframes and prototypes were created, and copywriters activated. Finally, relevant video and imagery was sourced. We then moved to build, where the Design System was utilised by the developers to streamline development.</p>
     </div>
   </section>
 
-  <!-- ── Gallery ── -->
-  <section class="section" style="background: rgba(17, 24, 39, 0.2); border-top: 1px solid rgba(255, 255, 255, 0.05);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
-        <div style="grid-column: span 2; border-radius: 8px; overflow: hidden;">
-          <img src="/work/comp/2.jpg" alt="Target Sustainability Case Study 01"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/comp/5.jpg" alt="Target Sustainability Case Study 02"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/comp/6.jpg" alt="Target Sustainability Case Study 03"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-      </div>
+  <figure class="row said">
+    <blockquote class="body"><p>The Better Target microsite shows customers we’re on a journey to improve people, processes and the environment together.</p></blockquote>
+  </figure>
+
+  <section class="row" aria-labelledby="impact">
+    <h2 id="impact">The Impact</h2>
+    <div class="body prose impact">
+      <p>The Better Target microsite was developed and launched over just a couple of weeks and perfectly aligned with all stakeholders’ needs and requirements.</p>
+      <p>The site also received significant visitors and ensured the Target brand clearly showcased their desire to be a better, more sustainable and responsible company, built for the future.</p>
     </div>
   </section>
 
+  <div class="shots">
+    <img src="/work/comp/2.jpg" alt="Three microsite pages on phones" width="1920" height="1080" loading="lazy">
+    <img src="/work/comp/5.jpg" alt="The Become a Target Tester page on a tablet" width="1308" height="1424" class="half" loading="lazy">
+    <img src="/work/comp/6.jpg" alt="The Responsibly Better in Four Key Ways page on a tablet" width="1308" height="1424" class="half" loading="lazy">
+  </div>
 
+  <nav class="row next" aria-labelledby="next">
+    <p class="label" id="next">Next case study</p>
+    <div class="body"><a href="/work/ripple-system.html">Ripple Extended Design System</a></div>
+  </nav>
+</main>
+
+<footer class="foot">
+  <p class="name"><b>Oliver Bibby</b> <span>Based in Melbourne, Australia.</span></p>
+  <p class="line">Let’s make something amazing.</p>
+  <ul>
+    <li><a href="/index2.html#work">Case Studies</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <p class="copy">© Oliver Bibby</p>
+</footer>
 
 </body>
-
 </html>

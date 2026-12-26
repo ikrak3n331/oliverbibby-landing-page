@@ -1,192 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ripple Extended Design System — Oliver Bibby</title>
-  <meta name="description" content="Scaling consistency across Telstra's digital product suite." />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <script type="module" src="/src/main.ts"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple Extended Design System | Oliver Bibby</title>
+<meta name="description" content="How Oliver Bibby led the Ripple Extended Design System for the Victorian Department of Education, taking UX designs from weeks and months to days.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&family=Source+Serif+4:opsz,wght@8..60,300..500&display=swap">
+<link rel="stylesheet" href="/src/index2.css">
+<link rel="stylesheet" href="/src/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="/src/page.ts"></script>
 </head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
 
-<body>
-
-  <!-- Decorative Glowing Background Mesh Blobs -->
-  <div class="mesh-bg">
-    <div class="blob blob--violet"></div>
-    <div class="blob blob--blue"></div>
-    <div class="blob blob--indigo"></div>
-  </div>
-
-  <!-- ── Floating Logo ── -->
-  <div class="logo-fixed">
-    <a href="/">
-      <img src="/logo.svg" alt="Oliver Logo" class="logo-img" />
-    </a>
-  </div>
-
-  <!-- ── Navigation (Floating Bottom Pill Dock) ── -->
-  <nav class="nav" id="redesign-nav">
-    <ul class="nav__links">
-      <li><a href="/#about" class="nav-link-item">Home</a></li>
-      <li><a href="/#work" class="nav-link-item active">Case Studies</a></li>
-      <li><a href="/contact.html" class="nav-link-item">Contact</a></li>
-    </ul>
+<!-- draft: these pages link to /index2.html. Change that to / when it becomes the homepage -->
+<header class="head show">
+  <a class="logo" href="/index2.html"><img src="/logo.svg" width="241" height="42" alt="Oliver Bibby, home"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/index2.html">Home</a>
+    <a href="/index2.html#work" aria-current="true">Case Studies</a>
+    <a href="/contact.html">Contact</a>
   </nav>
+</header>
 
-  <!-- ── Project Hero ── -->
-  <section class="section" style="padding-top: calc(var(--nav-height) + 60px); padding-bottom: 40px;">
-    <div class="container">
-      <div class="hero__inner" style="margin-bottom: 48px;">
-        <div class="hero__badge fade-up" style="margin-bottom: 16px;">
-          <span class="badge-dot"></span>
-          <span class="badge-text">Design Systems</span>
-        </div>
-        <h1 class="hero__headline h1 fade-up delay-1" style="margin-bottom: 0;">
-          Ripple Extended <span class="highlight-text font-serif">Design System</span>.
-        </h1>
-      </div>
-      <div class="fade-up delay-2" style="overflow: hidden; border-radius: 20px; border: 1px solid var(--card-border); box-shadow: 0 10px 35px rgba(0,0,0,0.3);">
-        <img src="/work/ripple/ripple1.jpg" alt="Ripple Extended Design System Hero"
-          style="width: 100%; height: auto; display: block;" />
-      </div>
+<main id="main">
+  <section class="row profile study" aria-labelledby="title">
+    <div class="body">
+      <h1 id="title">Ripple Extended Design&nbsp;System</h1>
+      <p class="lede">UX designs and process flows moved from weeks and months to days.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Client</dt><dd>Victorian Department of Education</dd></div>
+      <div><dt>Role</dt><dd>Design Lead</dd></div>
+      <div><dt>Timeline</dt><dd>3 months</dd></div>
+      <div><dt>Services</dt><dd>Strategy, UX</dd></div>
+    </dl>
+  </section>
+
+  <div class="cover">
+    <img src="/work/ripple/ripple1.jpg" alt="A spread of Department of Education screens built with the Ripple Extended Design System" width="1920" height="1080" fetchpriority="high">
+  </div>
+
+  <section class="row" aria-labelledby="context">
+    <h2 id="context">The Context</h2>
+    <div class="body prose">
+      <p>The Department of Education’s Digital Innovation Branch was set to design and develop a large selection of new systems in 2025 and 2026. This required a new set of frameworks and guidelines to be developed so that we could maintain a high level of quality while also developing at a faster pace than previously possible. I led the selection and creation of these new frameworks.</p>
+      <p>As these frameworks were being developed the Department of Education also launched a new set of Brand Guidelines, requiring us to style all new systems to suit this new look and feel.</p>
     </div>
   </section>
 
-  <!-- ── Metadata Bar ── -->
-  <section
-    style="padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(17, 24, 39, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; text-align: left;">
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Client</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Department of Education</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Role</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Design Lead</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Timeline</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            3 Months</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Services</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--accent);">
-            Strategy, UX</p>
-        </div>
-      </div>
+  <section class="row" aria-labelledby="task">
+    <h2 id="task">The Task</h2>
+    <div class="body prose">
+      <p>To allow for the creation of this new set of large and complex systems, along with the new frameworks and best practice guidelines, I defined and developed (with support and feedback from the whole UX team) a new, reshaped Ripple Design System, custom to the Department of Education. This system was based on the structure of the current <span class="nb">all-of-government</span> Ripple Design System but was completely reworked to match the new Brand Guidelines and redefined to meet our unique technical requirements.</p>
+      <p>Although the current Design System was of a high standard and met the requirements for website builds, we needed to find ways to accelerate the use of these components, align them with the new branding and also elevate them to support standardised process flows.</p>
     </div>
   </section>
 
-  <!-- ── Content Framework ── -->
-  <section class="section">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr; gap: 80px; max-width: 900px; margin: 0 auto;">
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Context</h2>
-          <p class="lead">The Department of Education's Digital Innovation Branch was set to design and develop a large
-            selection of new systems in 2025 and 2026, This required a new set of frameworks and guidelines to be
-            developed so that we could maintain a high level of quality while also developing at a faster pace that
-            previously possible. I led the selection and creation of these new frameworks.
-
-            <br><br> As these frameworks were being developed the Department of Education also launched a new set of
-            Brand Guidelines, requiring us to style all new systems to suit this new look and feel.
-          </p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Task</h2>
-          <p class="lead">To allow for the creation of this new set of large and complex systems, along with the new
-            frameworks and best practice guidelines, I defined and
-            developed (with support and feedback from the whole UX team) a new, reshaped Ripple Design System, custom
-            to the Department of Education. This system was based on
-            the
-            structure of the current all-of-government Ripple Design System but was completely reworked to
-            match the new Brand Guidelines and redefined to meet our unique technical requirements.</p>
-          <p class="lead">Although the current Design System was of a high standard and met the requirements for website
-            builds. We needed to find ways to acccelerate the use of these components, align them with the new branding
-            and also elevate them to support standardised process flows.</p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Strategy</h2>
-          <p class="lead">We worked from the ground up, naming it Ripple
-            Extended. First we restyled the hundreds of components to match the new branding, then we defined new
-            patterns
-            of components and then combined these to produce page templates.
-
-            <br><br> Page templates were chosen based on frequency of use, such as form pages, landing pages and
-            dashboads.<br><br>While developing this Design System and set of page templates we also defined standardised
-            process flows and user journeys, such that when a new digital experience was created, standardised
-            templates and process flows were reused to significantly accelerate the design and development process.
-          </p>
-
-          <p class="lead">We also actioned a set of governance processes around this reworked Design System, included
-            weekly review sessions, component change request forms and design reviews for new components or updates.
-          </p>
-
-
-        </div>
-        <!--
-        <div class="fade-up">
-          <blockquote
-            style="font-family: 'Newsreader', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-style: italic; color: var(--accent); border-left: 3px solid #0066FF; padding-left: 32px; margin: 40px 0;">
-            "Scaling is not about more components; it's about better governance and the reduction of friction."
-          </blockquote>
-        </div>-->
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Impact</h2>
-          <p class="lead">With the launch of our new Ripple Extended Design System, UX designs and the definition of
-            process flows moved from weeks and months to days.<br><br>One notable example was the creation of a
-            standardised registration and log in process, what previously took 2 weeks to map out for each project was
-            now reduced to 2 days per
-            project, a significant time and cost saving. <br><br>With our new set of components, patterns, pages and
-            process flows, system builds are now signifcanlty more consistent, easier to build and of a high level of
-            quality,
-            especially when paired with the new sets of frameworks and guidelines we developed to support the new Design
-            System.</p>
-        </div>
-
-      </div>
+  <section class="row" aria-labelledby="strategy">
+    <h2 id="strategy">The Strategy</h2>
+    <div class="body prose">
+      <p>We worked from the ground up, naming it Ripple Extended. First we restyled the hundreds of components to match the new branding, then we defined new patterns of components and then combined these to produce page templates.</p>
+      <p>Page templates were chosen based on frequency of use, such as form pages, landing pages and dashboards.</p>
+      <p>While developing this Design System and set of page templates we also defined standardised process flows and user journeys, such that when a new digital experience was created, standardised templates and process flows were reused to significantly accelerate the design and development process.</p>
+      <p>We also actioned a set of governance processes around this reworked Design System, including weekly review sessions, component change request forms and design reviews for new components or updates.</p>
+      <img src="/work/ripple/ripple3.jpg" alt="Component sheets for buttons, banners and contact cards" width="1920" height="1080" loading="lazy">
     </div>
   </section>
 
-  <!-- ── Gallery ── -->
-  <section class="section" style="background: rgba(17, 24, 39, 0.2); border-top: 1px solid rgba(255, 255, 255, 0.05);">
-    <div class="container">
-      <div style="display: flex; flex-direction: column; gap: 32px;">
-
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/ripple/ripple3.jpg" alt="Ripple System Case Study 02"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/ripple/ripple4.jpg" alt="Ripple System Case Study 03"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/ripple/emailframe.jpg" alt="Ripple System Email Template"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/ripple/example.jpg" alt="Ripple System Example"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-      </div>
+  <section class="row" aria-labelledby="impact">
+    <h2 id="impact">The Impact</h2>
+    <div class="body prose impact">
+      <p>With the launch of our new Ripple Extended Design System, UX designs and the definition of process flows moved from weeks and months to days.</p>
+      <p>One notable example was the creation of a standardised registration and log in process. What previously took 2 weeks to map out for each project was now reduced to 2 days per project, a significant time and cost saving.</p>
+      <p>With our new set of components, patterns, pages and process flows, system builds are now significantly more consistent, easier to build and of a high level of quality, especially when paired with the new sets of frameworks and guidelines we developed to support the new Design System.</p>
     </div>
   </section>
 
+  <div class="shots">
+    <img src="/work/ripple/ripple4.jpg" alt="Page templates for a landing page, a login and a dashboard, joined as one flow" width="1920" height="1080" loading="lazy">
+    <img src="/work/ripple/emailframe.jpg" alt="An email template with each part labelled, from subject line to sign off, and notes on accessibility" width="1920" height="1009" loading="lazy">
+    <img src="/work/ripple/example.jpg" alt="A standard form shown step by step across five screens, with its mobile version" width="3638" height="1452" loading="lazy">
+  </div>
 
+  <nav class="row next" aria-labelledby="next">
+    <p class="label" id="next">Next case study</p>
+    <div class="body"><a href="/work/connected-experience.html">The Connected Experience</a></div>
+  </nav>
+</main>
 
-
+<footer class="foot">
+  <p class="name"><b>Oliver Bibby</b> <span>Based in Melbourne, Australia.</span></p>
+  <p class="line">Let’s make something amazing.</p>
+  <ul>
+    <li><a href="/index2.html#work">Case Studies</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <p class="copy">© Oliver Bibby</p>
+</footer>
 
 </body>
-
 </html>

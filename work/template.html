@@ -1,137 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Title — Oliver Bibby</title>
-  <meta name="description" content="Project description for Oliver Bibby portfolio." />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <script type="module" src="/src/main.ts"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Title | Oliver Bibby</title>
+<meta name="description" content="Project description for Oliver Bibby portfolio.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&family=Source+Serif+4:opsz,wght@8..60,300..500&display=swap">
+<link rel="stylesheet" href="/src/index2.css">
+<link rel="stylesheet" href="/src/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="/src/page.ts"></script>
 </head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
 
-<body>
-
-  <!-- Decorative Glowing Background Mesh Blobs -->
-  <div class="mesh-bg">
-    <div class="blob blob--violet"></div>
-    <div class="blob blob--blue"></div>
-    <div class="blob blob--indigo"></div>
-  </div>
-
-  <!-- ── Floating Logo ── -->
-  <div class="logo-fixed">
-    <a href="/">
-      <img src="/logo.svg" alt="Oliver Logo" class="logo-img" />
-    </a>
-  </div>
-
-  <!-- ── Navigation (Floating Bottom Pill Dock) ── -->
-  <nav class="nav" id="redesign-nav">
-    <ul class="nav__links">
-      <li><a href="/#about" class="nav-link-item">Home</a></li>
-      <li><a href="/#work" class="nav-link-item active">Case Studies</a></li>
-      <li><a href="/contact.html" class="nav-link-item">Contact</a></li>
-    </ul>
+<!-- draft: these pages link to /index2.html. Change that to / when it becomes the homepage -->
+<header class="head show">
+  <a class="logo" href="/index2.html"><img src="/logo.svg" width="241" height="42" alt="Oliver Bibby, home"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/index2.html">Home</a>
+    <a href="/index2.html#work" aria-current="true">Case Studies</a>
+    <a href="/contact.html">Contact</a>
   </nav>
+</header>
 
-  <!-- ── Project Hero ── -->
-  <section class="section" style="padding-top: calc(var(--nav-height) + 60px); padding-bottom: 40px;">
-    <div class="container">
-      <div class="hero__inner" style="margin-bottom: 48px;">
-        <div class="hero__badge fade-up" style="margin-bottom: 16px;">
-          <span class="badge-dot"></span>
-          <span class="badge-text">Category Name</span>
-        </div>
-        <h1 class="hero__headline h1 fade-up delay-1" style="margin-bottom: 0;">
-          Project <span class="highlight-text font-serif">Title</span>.
-        </h1>
-      </div>
-      <div class="fade-up delay-2" style="overflow: hidden; border-radius: 20px; border: 1px solid var(--card-border); box-shadow: 0 10px 35px rgba(0,0,0,0.3);">
-         <div class="placeholder placeholder--dark" style="aspect-ratio: 21/9; width: 100%; border-radius: 0;"></div>
-      </div>
+<main id="main">
+  <section class="row profile study" aria-labelledby="title">
+    <div class="body">
+      <h1 id="title">Project Title</h1>
+      <p class="lede">The outcome in one sentence.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Client</dt><dd>Client Name</dd></div>
+      <div><dt>Role</dt><dd>Design Lead</dd></div>
+      <div><dt>Timeline</dt><dd>6 months</dd></div>
+      <div><dt>Services</dt><dd>Strategy, UX</dd></div>
+    </dl>
+  </section>
+
+  <div class="cover">
+    <!-- main picture: <img src="/work/project/1.jpg" alt="" width="1920" height="1080" fetchpriority="high"> -->
+  </div>
+
+  <section class="row" aria-labelledby="context">
+    <h2 id="context">The Context</h2>
+    <div class="body prose">
+      <p>Brief overview of the overarching situation and industry landscapes.</p>
     </div>
   </section>
 
-  <!-- ── Metadata Bar ── -->
-  <section
-    style="padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(17, 24, 39, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; text-align: left;">
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Client</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Client Name</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Role</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Design Lead</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Timeline</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            6 Months</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Status</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--accent);">
-            Completed</p>
-        </div>
-      </div>
+  <section class="row" aria-labelledby="task">
+    <h2 id="task">The Task</h2>
+    <div class="body prose">
+      <p>The specific objectives and defined outcomes required by the stakeholders.</p>
     </div>
   </section>
 
-  <!-- ── Content Framework ── -->
-  <section class="section">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr; gap: 80px; max-width: 900px; margin: 0 auto;">
-        
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Context</h2>
-          <p class="lead">Brief overview of the overarching situation and industry landscapes.</p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Task</h2>
-          <p class="lead">The specific objectives and defined outcomes required by the stakeholders.</p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Strategy</h2>
-          <p class="lead">How we approached the problem, the methodologies used, and the navigational path through complexity.</p>
-        </div>
-
-        <div class="fade-up">
-          <blockquote style="font-family: 'Newsreader', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-style: italic; color: var(--accent); border-left: 3px solid #0066FF; padding-left: 32px; margin: 40px 0;">
-            "A core quote or insight that defined the project pivot or realization."
-          </blockquote>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Impact</h2>
-          <p class="lead">The measurable results, institutional growth, and long-term value established.</p>
-        </div>
-
-      </div>
+  <section class="row" aria-labelledby="strategy">
+    <h2 id="strategy">The Strategy</h2>
+    <div class="body prose">
+      <p>How we approached the problem, the methodologies used, and the navigational path through complexity.</p>
     </div>
   </section>
 
-  <!-- ── Gallery ── -->
-  <section class="section" style="background: rgba(17, 24, 39, 0.2); border-top: 1px solid rgba(255, 255, 255, 0.05);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px;">
-        <div class="placeholder placeholder--dark" style="aspect-ratio: 4/3; grid-column: span 2;"></div>
-        <div class="placeholder" style="aspect-ratio: 1/1;"></div>
-        <div class="placeholder" style="aspect-ratio: 1/1;"></div>
-      </div>
+  <figure class="row said">
+    <blockquote class="body"><p>A core quote or insight that defined the project pivot or realisation.</p></blockquote>
+  </figure>
+
+  <section class="row" aria-labelledby="impact">
+    <h2 id="impact">The Impact</h2>
+    <div class="body prose impact">
+      <p>The measurable result, in one sentence. This first line is set larger.</p>
+      <p>Institutional growth and the long-term value established.</p>
     </div>
   </section>
 
+  <div class="shots">
+    <!-- more pictures: add class="half" to set two side by side -->
+  </div>
 
+  <nav class="row next" aria-labelledby="next">
+    <p class="label" id="next">Next case study</p>
+    <div class="body"><a href="/work/ripple-system.html">Ripple Extended Design System</a></div>
+  </nav>
+</main>
 
-
+<footer class="foot">
+  <p class="name"><b>Oliver Bibby</b> <span>Based in Melbourne, Australia.</span></p>
+  <p class="line">Let’s make something amazing.</p>
+  <ul>
+    <li><a href="/index2.html#work">Case Studies</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <p class="copy">© Oliver Bibby</p>
+</footer>
 
 </body>
-
 </html>

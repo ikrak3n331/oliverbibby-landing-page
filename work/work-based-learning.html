@@ -1,174 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Work-based Learning — Oliver Bibby</title>
-  <meta name="description" content="A unified platform for bridging academics and industry placement." />
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <script type="module" src="/src/main.ts"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work-based Learning | Oliver Bibby</title>
+<meta name="description" content="Paper-based work experience replaced by one digital system across Victoria, with 200 schools onboarded in the first week. Led by Oliver Bibby.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&family=Source+Serif+4:opsz,wght@8..60,300..500&display=swap">
+<link rel="stylesheet" href="/src/index2.css">
+<link rel="stylesheet" href="/src/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="/src/page.ts"></script>
 </head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
 
-<body>
-
-  <!-- Decorative Glowing Background Mesh Blobs -->
-  <div class="mesh-bg">
-    <div class="blob blob--violet"></div>
-    <div class="blob blob--blue"></div>
-    <div class="blob blob--indigo"></div>
-  </div>
-
-  <!-- ── Floating Logo ── -->
-  <div class="logo-fixed">
-    <a href="/">
-      <img src="/logo.svg" alt="Oliver Logo" class="logo-img" />
-    </a>
-  </div>
-
-  <!-- ── Navigation (Floating Bottom Pill Dock) ── -->
-  <nav class="nav" id="redesign-nav">
-    <ul class="nav__links">
-      <li><a href="/#about" class="nav-link-item">Home</a></li>
-      <li><a href="/#work" class="nav-link-item active">Case Studies</a></li>
-      <li><a href="/contact.html" class="nav-link-item">Contact</a></li>
-    </ul>
+<!-- draft: these pages link to /index2.html. Change that to / when it becomes the homepage -->
+<header class="head show">
+  <a class="logo" href="/index2.html"><img src="/logo.svg" width="241" height="42" alt="Oliver Bibby, home"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/index2.html">Home</a>
+    <a href="/index2.html#work" aria-current="true">Case Studies</a>
+    <a href="/contact.html">Contact</a>
   </nav>
+</header>
 
-  <!-- ── Project Hero ── -->
-  <section class="section" style="padding-top: calc(var(--nav-height) + 60px); padding-bottom: 40px;">
-    <div class="container">
-      <div class="hero__inner" style="margin-bottom: 48px;">
-        <div class="hero__badge fade-up" style="margin-bottom: 16px;">
-          <span class="badge-dot"></span>
-          <span class="badge-text">Education</span>
-        </div>
-        <h1 class="hero__headline h1 fade-up delay-1" style="margin-bottom: 0;">
-          Work-based <span class="highlight-text font-serif">Learning</span>.
-        </h1>
-      </div>
-      <div class="fade-up delay-2" style="overflow: hidden; border-radius: 20px; border: 1px solid var(--card-border); box-shadow: 0 10px 35px rgba(0,0,0,0.3);">
-        <img src="/work/wbl/wbl01.jpg" alt="Work-based Learning Hero"
-          style="width: 100%; height: auto; display: block;" />
-      </div>
+<main id="main">
+  <section class="row profile study" aria-labelledby="title">
+    <div class="body">
+      <h1 id="title">Work-based Learning</h1>
+      <p class="lede">200 schools onboarded within the first week of launch. Now live across Victoria.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Client</dt><dd>Victorian Department of Education</dd></div>
+      <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
+      <div><dt>Timeline</dt><dd>3 months</dd></div>
+      <div><dt>Services</dt><dd>UI/UX, strategy</dd></div>
+    </dl>
+  </section>
+
+  <div class="cover">
+    <img src="/work/wbl/wbl01.jpg" alt="The Work Experience Portal on a laptop and two phones" width="1920" height="1080" fetchpriority="high">
+  </div>
+
+  <section class="row" aria-labelledby="context">
+    <h2 id="context">The Context</h2>
+    <div class="body prose">
+      <p>Managing Work Experience and Structured Workplace Learning (SWL) across Victorian schools relied on fragmented, paper-based processes. This manual approach created significant operational risks, including a lack of transparency regarding student activities, the inability to identify <span class="nb">‘at-risk’</span> workplaces, and a critical data void that prevented informed policy forecasting.</p>
     </div>
   </section>
 
-  <!-- ── Metadata Bar ── -->
-  <section
-    style="padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(17, 24, 39, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; text-align: left;">
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Client</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Department of Education</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Role</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Lead Product Designer</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Timeline</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            3 Months</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Services</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--accent);">
-            UI/UX, Strategy</p>
-        </div>
-      </div>
+  <section class="row" aria-labelledby="task">
+    <h2 id="task">The Task</h2>
+    <div class="body prose">
+      <p>I was tasked with leading the digital transformation of the Work-based Learning (WBL) ecosystem. The objective was to replace the burdensome paper process with a centralised, digital-first solution that ensured statewide oversight, compliance and streamlined administration.</p>
     </div>
   </section>
 
-  <!-- ── Content Framework ── -->
-  <section class="section">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr; gap: 80px; max-width: 900px; margin: 0 auto;">
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Context</h2>
-          <p class="lead">Managing Work Experience and Structured Workplace Learning (SWL) across Victorian schools
-            relied on fragmented, paper-based processes. This manual approach created significant operational risks,
-            including a lack of transparency regarding student activities, the inability to identify ‘at-risk’
-            workplaces,
-            and a critical data void that prevented informed policy forecasting.</p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Task</h2>
-          <p class="lead">I was tasked with leading the digital transformation of the Work-based Learning (WBL)
-            ecosystem. The objective was to replace the burdensome paper process with a centralised, digital-first
-            solution that ensured statewide oversight, compliance, and streamlined administration.
-          </p>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Strategy</h2>
-          <p class="lead">I spearheaded a structured eight-week strategic discovery phase, facilitating stakeholder
-            workshops and user interviews to define personas and map complex future-state processes. Following
-            discovery, we transitioned to a Detailed Design phase, overseeing the architecture of high-fidelity
-            prototypes that mapped the end-to-end journey for four distinct user groups. <br><br>To ensure a robust
-            launch, I implemented a rigorous usability testing framework, ensuring the final system was WCAG-compliant,
-            responsive, and aligned with complex departmental policy.</p>
-        </div>
-
-        <div class="fade-up">
-          <blockquote
-            style="font-family: 'Newsreader', serif; font-size: clamp(1.5rem, 3vw, 2.2rem); font-style: italic; color: var(--accent); border-left: 3px solid var(--highlight); padding-left: 32px; margin: 40px 0;">
-            "The new Work-based Learning system allows us to make insights and produce forecasting that was never before
-            possible. Already within the first week we uncovered new insights that have changed our approach to
-            supporting students in Work Experience engagements."
-          </blockquote>
-        </div>
-
-        <div class="fade-up">
-          <h2 class="h3" style="margin-bottom: 16px; color: var(--accent);">The Impact</h2>
-          <p class="lead">Within the first week of launch, 200 schools successfully onboarded to the system. The
-            platform is now live across Victoria, delivering a digital-first, human-centric experience. Beyond
-            efficiency gains, the system now provides the Department with first-of-its-kind data insights, enabling
-            monitoring of student work-based activities to ensure student safety and oversight, and statewide policy
-            forecasting.</p>
-        </div>
-
-      </div>
+  <section class="row" aria-labelledby="strategy">
+    <h2 id="strategy">The Strategy</h2>
+    <div class="body prose">
+      <p>I spearheaded a structured eight-week strategic discovery phase, facilitating stakeholder workshops and user interviews to define personas and map complex future-state processes. Following discovery, we transitioned to a Detailed Design phase, overseeing the architecture of high-fidelity prototypes that mapped the end-to-end journey for four distinct user groups.</p>
+      <p>To ensure a robust launch, I implemented a rigorous usability testing framework, ensuring the final system was WCAG-compliant, responsive and aligned with complex departmental policy.</p>
+      <img src="/work/wbl/servicemap-wb.jpg" alt="A future state service blueprint for the first release, mapped phase by phase" width="1920" height="792" loading="lazy">
     </div>
   </section>
 
-  <!-- ── Gallery ── -->
-  <section class="section" style="background: rgba(17, 24, 39, 0.2); border-top: 1px solid rgba(255, 255, 255, 0.05);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: 1fr; gap: 40px; max-width: 900px; margin: 0 auto;">
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/wbl/wbl02.jpg" alt="Work-based Learning Case Study 01"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/wbl/servicemap-wb.jpg" alt="Work-based Learning Service Map"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/wbl/wbl03.jpg" alt="Work-based Learning Case Study 02"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/wbl/wbl04.jpg" alt="Work-based Learning Case Study 03"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-        <div style="border-radius: 8px; overflow: hidden;">
-          <img src="/work/wbl/map2.png" alt="Work-based Learning Service Map Overview"
-            style="width: 100%; height: auto; display: block;" />
-        </div>
-      </div>
+  <figure class="row said">
+    <blockquote class="body"><p>The new Work-based Learning system allows us to make insights and produce forecasting that was never before possible. Already within the first week we uncovered new insights that have changed our approach to supporting students in Work Experience engagements.</p></blockquote>
+  </figure>
+
+  <section class="row" aria-labelledby="impact">
+    <h2 id="impact">The Impact</h2>
+    <div class="body prose impact">
+      <p>Within the first week of launch, 200 schools successfully onboarded to the system.</p>
+      <p>The platform is now live across Victoria, delivering a digital-first, human-centric experience. Beyond efficiency gains, the system now provides the Department with first-of-its-kind data insights, enabling monitoring of student work-based activities to ensure student safety and oversight, and statewide policy forecasting.</p>
     </div>
   </section>
 
+  <div class="shots">
+    <img src="/work/wbl/wbl02.jpg" alt="Persona cards for the people who use the system, including students, teachers and employers" width="1920" height="1080" loading="lazy">
+    <img src="/work/wbl/wbl03.jpg" alt="The Work Experience future state map, with each group’s steps from start to finish" width="1920" height="882" loading="lazy">
+    <img src="/work/wbl/wbl04.jpg" alt="Process overview, from notification and planning through to confirmation and engagement" width="1920" height="1080" loading="lazy">
+    <img src="/work/wbl/map2.png" alt="The application form screens joined as one flow, ending in the signed agreement" width="2502" height="2080" loading="lazy">
+  </div>
 
+  <nav class="row next" aria-labelledby="next">
+    <p class="label" id="next">Next case study</p>
+    <div class="body"><a href="/work/target-microsite.html">Target Sustainability</a></div>
+  </nav>
+</main>
 
-
+<footer class="foot">
+  <p class="name"><b>Oliver Bibby</b> <span>Based in Melbourne, Australia.</span></p>
+  <p class="line">Let’s make something amazing.</p>
+  <ul>
+    <li><a href="/index2.html#work">Case Studies</a></li>
+    <li><a href="/contact.html">Contact</a></li>
+  </ul>
+  <p class="copy">© Oliver Bibby</p>
+</footer>
 
 </body>
-
 </html>
