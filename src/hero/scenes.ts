@@ -11,7 +11,7 @@
 
 import { IDENTITY } from './engine';
 import type { Renderer, Stage, Vec3 } from './engine';
-import { C, rgba } from './palette';
+import { C, rgba, theme } from './palette';
 import {
   TAU, bez, bezD, clamp, env, fract, inOutCubic, lerp, mulberry32, outBack, outCubic, seg, smoothstep, wobble,
 } from './util';
@@ -189,14 +189,15 @@ export function createStory(R: Renderer, N: number): Story {
   /** How visible a particle at (px, py) is, given where chapter k's copy sits. */
   function legible(k: number, px: number, py: number): number {
     const e = edge[k];
-    if (R.view.layout.stacked) return 0.2 + 0.8 * (1 - smoothstep(e - 60, e + 20, py));
+    const dim = theme.behind;
+    if (R.view.layout.stacked) return dim + (1 - dim) * (1 - smoothstep(e - 60, e + 20, py));
     switch (CHAPTERS[k].align) {
       case 'left':
-        return 0.2 + 0.8 * smoothstep(e - 40, e + 110, px);
+        return dim + (1 - dim) * smoothstep(e - 40, e + 110, px);
       case 'right':
-        return 0.2 + 0.8 * (1 - smoothstep(e - 110, e + 40, px));
+        return dim + (1 - dim) * (1 - smoothstep(e - 110, e + 40, px));
       default:
-        return 0.2 + 0.8 * smoothstep(e - 40, e + 80, py);
+        return dim + (1 - dim) * smoothstep(e - 40, e + 80, py);
     }
   }
 
@@ -874,7 +875,12 @@ export function createStory(R: Renderer, N: number): Story {
         for (let c = GC0; c < GC0 + GCOLS; c++) {
           if (c >= 1 && c <= 4 && r >= -1 && r <= 1) continue;
           const d = tileDist(c, r);
-          const p = gridIn(d, T) * vis * (1 - smoothstep(0.78, 1.05, d));
+          let p = gridIn(d, T) * vis * (1 - smoothstep(0.78, 1.05, d));
+          if (theme.clearCopy && p > 0.01) {
+            onPlane(tileU(c), tileV(r), v3);
+            R.project(v3.x, v3.y, v3.z);
+            p *= legible(2, R.px, R.py);
+          }
           if (p <= 0.01) continue;
           const wave = gridWave(d, A);
           ctx.beginPath();
@@ -1309,7 +1315,7 @@ export function createStory(R: Renderer, N: number): Story {
     sync();
     R.begin();
     const { ctx } = R;
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = theme.blend;
 
     drawDirection(T, A);
     drawScreen(T);
@@ -1330,7 +1336,7 @@ export function createStory(R: Renderer, N: number): Story {
       let alpha = o.a;
       if (intro) alpha *= seg(T, r1[i] * 1.1, 1.1, outCubic);
       alpha *= w >= 1 ? legible(c, o.x, o.y) : lerp(legible(c - 1, o.x, o.y), legible(c, o.x, o.y), w);
-      R.dot(o.x, o.y, o.s, alpha, o.c);
+      R.dot(o.x, o.y, o.s * theme.dot, alpha * theme.ink, o.c);
     }
 
     drawHubsOver(T, A);
