@@ -1,10 +1,8 @@
-// The soft desert dunes behind the homepage hero: long curving ridges with the sun low behind them, drifting slowly.
+// The soft desert dunes behind Get in touch on the homepage: long curving ridges with the sun low behind them, drifting slowly.
 // The dunes rise under the cursor, and the view and the light shift a little to follow it.
 // Decoration only: they are hidden from screen readers, never take a click, and hold still for reduced motion.
 // To make them lighter or stronger, change --dunes in index2.css.
 import { clamp } from './hero/util';
-
-export interface Dunes { play(): void; pause(): void }
 
 const COLS = 255, ROWS = 255; // the most points a simple grid can have
 const NEAR = 1, DEPTH = 4.2, HORIZON = .1, CAMERA = 1.08;
@@ -35,7 +33,7 @@ void main() {
   float z = ${NEAR.toFixed(1)} + ${DEPTH.toFixed(1)} * pow(at.y, 1.4);
   spot = vec2(at.x * 1.2 * wide * z + view.x, z);
   far = at.y;
-  float down = ${HORIZON} + (${CAMERA} + view.y - sand(spot) * 1.9) / z; // share of the hero's height, from the top
+  float down = ${HORIZON} + (${CAMERA} + view.y - sand(spot) * 1.9) / z; // share of the section's height, from the top
   gl_Position = vec4(at.x, 1. - 2. * down, at.y * 2. - 1., 1.);
 }`;
 const FRAGMENT = `${SAND}
@@ -56,14 +54,14 @@ void main() {
   gl_FragColor = vec4(mix(vec3(1.), tint, shade * strength * fade) + grain / 255., 1.);
 }`;
 
-export function initDunes(hero: HTMLElement): Dunes {
+export function initDunes(section: HTMLElement): void {
   const canvas = document.createElement('canvas');
   const gl = canvas.getContext('webgl', { alpha: false, powerPreference: 'low-power' });
   const program = gl && build(gl);
-  if (!gl || !program) return { play() {}, pause() {} }; // the hero is simply white
+  if (!gl || !program) return; // the section is simply white
   canvas.className = 'dunes';
   canvas.setAttribute('aria-hidden', 'true');
-  hero.prepend(canvas);
+  section.prepend(canvas);
 
   const uniform = (name: string) => gl.getUniformLocation(program, name);
   const to = {
@@ -73,7 +71,7 @@ export function initDunes(hero: HTMLElement): Dunes {
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const pointer = { x: 0, y: 0, over: false };
   const touch = { x: 0, z: 2, lift: 0 }; // where the cursor's effect is on the sand; it trails behind the cursor
-  let frame = 0, last = 0, seen = 0, time = 9, inView = true, paused = false, stopped = false;
+  let frame = 0, last = 0, seen = 0, time = 9, inView = false, stopped = false;
   let w = 0, h = 0, wide = 1, turn = 0, tip = 0, awake = false, slow = 0, quality = 1;
 
   const move = (dt: number) => {
@@ -118,7 +116,7 @@ export function initDunes(hero: HTMLElement): Dunes {
     draw();
   };
   const update = () => {
-    const run = inView && !paused && !calm.matches && !stopped;
+    const run = inView && !calm.matches && !stopped;
     if (run && !frame) frame = requestAnimationFrame(tick);
     else if (!run) { cancelAnimationFrame(frame); frame = 0; slow = 0; }
   };
@@ -145,11 +143,6 @@ export function initDunes(hero: HTMLElement): Dunes {
   addEventListener('pointermove', e => { pointer.over = e.pointerType !== 'touch'; pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { pointer.over = false; });
   canvas.addEventListener('webglcontextlost', () => { stopped = true; update(); watcher.disconnect(); canvas.remove(); });
-
-  return {
-    play() { paused = false; update(); },
-    pause() { paused = true; update(); },
-  };
 }
 
 // Compiles the shaders and lays out a flat grid for them to raise into dunes. Returns nothing if the browser can't.

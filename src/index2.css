@@ -79,14 +79,6 @@ html:not(.js) .watch { display: none; }
 /* Profile: the still hero */
 .profile { scroll-margin-top: 100px; padding-top: clamp(40px, 5.6vw, 84px); }
 .profile .body { grid-row: 1; }
-/* The soft desert dunes behind the hero (src/dunes.ts). --dunes is how strong the shading is. They start level with
-   the headline and fade up from white, so nothing sits behind the facts beside it */
-.profile { position: relative; isolation: isolate; }
-.dunes {
-  --dunes: .27;
-  position: absolute; inset: 0 calc(var(--edge) * -1) 0 0; z-index: -1; grid-column: 4 / auto; width: calc(100% + var(--edge)); height: 100%;
-  color: #6E7278; pointer-events: none;
-}
 .lede { margin-top: clamp(20px, 2.6vw, 36px); max-width: 24em; font-size: clamp(1.375rem, 2.35vw, 2.125rem); line-height: 1.28; letter-spacing: -.012em; }
 .support { margin-top: 20px; max-width: 34em; font-size: clamp(1.0625rem, 1.35vw, 1.1875rem); color: var(--slate); }
 .profile .actions { gap: 12px; }
@@ -164,9 +156,13 @@ html:has(.player[open]) { overflow: hidden; }
 .story-controls__skip svg { width: 14px; height: 14px; }
 .is-final .story-controls__skip { opacity: 0; pointer-events: none; }
 
-/* Remit: three columns */
+/* Remit: three columns, each under a pen drawing. src/sketches.ts draws them in */
 .three { display: grid; grid-template-columns: subgrid; margin-top: 52px; }
-.three > div { grid-column: span 3; padding-top: 20px; border-top: 1px solid var(--ink); }
+.three > div { grid-column: span 3; }
+.sketch { position: relative; max-width: 420px; margin-bottom: 16px; }
+.sketch img { display: block; width: 100%; height: auto; }
+.sketch canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@media print { .sketch img { opacity: 1 !important; } }
 .three p { margin-top: 10px; color: var(--slate); font-size: 1rem; }
 .three ul { margin-top: 16px; font-size: 1rem; font-weight: 500; }
 
@@ -222,7 +218,14 @@ html:has(.player[open]) { overflow: hidden; }
 .logos .mark { aspect-ratio: 326 / 341; object-fit: cover; object-position: 0 50%; } /* the file also holds the tagline; show the mark only */
 .logos .own { filter: none; }
 
-/* Contact */
+/* Contact, with the soft desert dunes behind it (src/dunes.ts). They run the full width of the screen and fade up
+   from white on the left, so the words stay clear. --dunes is how strong the shading is */
+.contact { position: relative; isolation: isolate; padding-bottom: clamp(120px, 15vw, 220px); }
+.dunes {
+  --dunes: .27;
+  position: absolute; top: 0; left: calc(var(--edge) * -1); z-index: -1; width: calc(100% + var(--edge) * 2); height: 100%;
+  color: #6E7278; pointer-events: none;
+}
 .contact .intro + .intro { margin-top: 10px; }
 .contact .button { margin-top: 32px; }
 
@@ -238,7 +241,7 @@ html:has(.player[open]) { overflow: hidden; }
 .foot .name span, .foot .copy { color: var(--slate); }
 
 @media (max-width: 1099px) {
-  .dunes { --dunes: .22; left: calc(var(--edge) * -1); grid-area: auto / auto / 2 / auto; width: calc(100% + var(--edge) * 2); } /* the facts are below here, so stop above them */
+  .dunes { --dunes: .22; }
   /* Label sits above its section; the table becomes stacked entries */
   .label { grid-column: 1 / -1; padding: 0 0 12px; }
   .body { grid-column: 1 / -1; }
