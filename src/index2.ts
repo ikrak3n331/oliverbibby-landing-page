@@ -1,7 +1,7 @@
 // Behaviour for index2.html, the draft homepage: the top bar, the hero background, the animation player and the project hover.
 import type { HeroStory } from './hero/story';
 import { clamp } from './hero/util';
-import { initShapes } from './shapes';
+import { initDunes } from './dunes';
 
 // ── Top bar ──────────────────────────────────────────────────
 // Slides in when someone scrolls back up, and away again on the way down. It stays hidden
@@ -23,24 +23,28 @@ addEventListener('scroll', () => {
 document.addEventListener('click', e => { if ((e.target as Element).closest('a[href^="#"]')) jumped = true; });
 
 // ── Hero background ──────────────────────────────────────────
-const shapes = initShapes(document.querySelector<HTMLElement>('#about')!);
+const dunes = initDunes(document.querySelector<HTMLElement>('#about')!);
 
 // ── Watch Animation ──────────────────────────────────────────
 const player = document.querySelector<HTMLDialogElement>('.player')!;
 let story: HeroStory | undefined;
+let start: typeof import('./hero/story').initHeroStory | undefined;
+const load = async () => { start = (await import('./hero/story')).initHeroStory; };
 
+// Fetched ahead of time, because Safari only allows sound that starts in the same moment as the click
+addEventListener('load', () => setTimeout(load, 800));
 document.querySelector('.watch')!.addEventListener('click', async () => {
   player.showModal();
-  shapes.pause();
+  dunes.pause();
   if (story) {
     story.play();
     return;
   }
-  const { initHeroStory } = await import('./hero/story');
+  if (!start) await load();
   // it may have been closed, or opened twice, while loading
-  if (player.open && !story) story = initHeroStory(player.querySelector<HTMLElement>('.hero--story')!, true);
+  if (player.open && !story) story = start!(player.querySelector<HTMLElement>('.hero--story')!, true);
 });
-player.addEventListener('close', () => { story?.stop(); shapes.play(); });
+player.addEventListener('close', () => { story?.stop(); dunes.play(); });
 player.querySelector('.player__close')!.addEventListener('click', () => player.close());
 player.querySelector('a[href="#work"]')!.addEventListener('click', () => player.close());
 

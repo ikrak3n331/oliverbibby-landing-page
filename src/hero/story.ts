@@ -351,16 +351,22 @@ export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | un
     wake();
   });
 
-  const toggleSound = () => {
+  // The player opens with sound, and remembers if it was muted; the page intro waits to be asked
+  let wantSound = manual;
+  const setSound = (want: boolean) => {
+    if (want === score.on) return;
     score.update(T, playing, complete);
-    if (score.on) score.disable();
-    else score.enable();
+    if (want) score.enable();
+    else score.disable();
     const on = score.on;
     soundBtn.dataset.state = on ? 'on' : 'off';
     soundBtn.setAttribute('aria-pressed', String(on));
     soundBtn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
   };
-  soundBtn.addEventListener('click', toggleSound);
+  soundBtn.addEventListener('click', () => {
+    setSound(!score.on);
+    wantSound = score.on;
+  });
 
   skip.addEventListener('click', () => {
     markSeen();
@@ -411,6 +417,7 @@ export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | un
   } else {
     playing = true;
   }
+  if (manual) setSound(true);
 
   if (import.meta.env.DEV) {
     (window as unknown as { heroStory: object }).heroStory = {
@@ -453,10 +460,11 @@ export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | un
     play() {
       measure();
       jump(0, true);
+      setSound(wantSound);
     },
     stop() {
       playing = false;
-      if (score.on) toggleSound();
+      setSound(false);
       updateControls();
     },
   };

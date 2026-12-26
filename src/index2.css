@@ -79,12 +79,12 @@ html:not(.js) .watch { display: none; }
 /* Profile: the still hero */
 .profile { scroll-margin-top: 100px; padding-top: clamp(40px, 5.6vw, 84px); }
 .profile .body { grid-row: 1; }
-/* The soft 3D shapes behind the hero (src/shapes.ts). --shapes is how strong the shading is, -left how much of it
-   shows behind the words, -right how much shows beyond them, and -x and -y where the group sits in the hero */
+/* The soft desert dunes behind the hero (src/dunes.ts). --dunes is how strong the shading is. They start level with
+   the headline and fade up from white, so nothing sits behind the facts beside it */
 .profile { position: relative; isolation: isolate; }
-.shapes {
-  --shapes: .24; --shapes-left: .3; --shapes-right: 1; --shapes-x: .855; --shapes-y: .47;
-  position: absolute; inset: 0 calc(var(--edge) * -1); z-index: -1; width: calc(100% + var(--edge) * 2); height: 100%;
+.dunes {
+  --dunes: .27;
+  position: absolute; inset: 0 calc(var(--edge) * -1) 0 0; z-index: -1; grid-column: 4 / auto; width: calc(100% + var(--edge)); height: 100%;
   color: #6E7278; pointer-events: none;
 }
 .lede { margin-top: clamp(20px, 2.6vw, 36px); max-width: 24em; font-size: clamp(1.375rem, 2.35vw, 2.125rem); line-height: 1.28; letter-spacing: -.012em; }
@@ -254,7 +254,7 @@ html:has(.player[open]) { overflow: hidden; }
 .foot .name span, .foot .copy { color: var(--slate); }
 
 @media (max-width: 1099px) {
-  .shapes { --shapes-left: .35; --shapes-right: .65; } /* there are words all the way across from here down */
+  .dunes { --dunes: .22; left: calc(var(--edge) * -1); grid-area: auto / auto / 2 / auto; width: calc(100% + var(--edge) * 2); } /* the facts are below here, so stop above them */
   /* Label sits above its section; the table becomes stacked entries */
   .label { grid-column: 1 / -1; padding: 0 0 12px; }
   .body { grid-column: 1 / -1; }
