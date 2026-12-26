@@ -79,11 +79,11 @@ html:not(.js) .watch { display: none; }
 /* Profile: the still hero */
 .profile { scroll-margin-top: 100px; padding-top: clamp(40px, 5.6vw, 84px); }
 .profile .body { grid-row: 1; }
-/* The soft waves behind the hero (src/wave.ts). --wave is how strong the shading is, --wave-left how much of it
-   shows behind the words, and --wave-right how much shows beyond them */
+/* The soft 3D shapes behind the hero (src/shapes.ts). --shapes is how strong the shading is, -left how much of it
+   shows behind the words, -right how much shows beyond them, and -x and -y where the group sits in the hero */
 .profile { position: relative; isolation: isolate; }
-.wave {
-  --wave: .3; --wave-left: .32; --wave-right: 1;
+.shapes {
+  --shapes: .24; --shapes-left: .3; --shapes-right: 1; --shapes-x: .855; --shapes-y: .47;
   position: absolute; inset: 0 calc(var(--edge) * -1); z-index: -1; width: calc(100% + var(--edge) * 2); height: 100%;
   color: #6E7278; pointer-events: none;
 }
@@ -254,7 +254,7 @@ html:has(.player[open]) { overflow: hidden; }
 .foot .name span, .foot .copy { color: var(--slate); }
 
 @media (max-width: 1099px) {
-  .wave { --wave-left: .4; --wave-right: .75; } /* there are words all the way across from here down */
+  .shapes { --shapes-left: .35; --shapes-right: .65; } /* there are words all the way across from here down */
   /* Label sits above its section; the table becomes stacked entries */
   .label { grid-column: 1 / -1; padding: 0 0 12px; }
   .body { grid-column: 1 / -1; }

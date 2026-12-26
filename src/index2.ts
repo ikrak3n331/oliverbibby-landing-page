@@ -1,7 +1,7 @@
 // Behaviour for index2.html, the draft homepage: the top bar, the hero background, the animation player and the project hover.
 import type { HeroStory } from './hero/story';
 import { clamp } from './hero/util';
-import { initWave } from './wave';
+import { initShapes } from './shapes';
 
 // ── Top bar ──────────────────────────────────────────────────
 // Slides in when someone scrolls back up, and away again on the way down. It stays hidden
@@ -23,7 +23,7 @@ addEventListener('scroll', () => {
 document.addEventListener('click', e => { if ((e.target as Element).closest('a[href^="#"]')) jumped = true; });
 
 // ── Hero background ──────────────────────────────────────────
-const wave = initWave(document.querySelector<HTMLElement>('#about')!);
+const shapes = initShapes(document.querySelector<HTMLElement>('#about')!);
 
 // ── Watch Animation ──────────────────────────────────────────
 const player = document.querySelector<HTMLDialogElement>('.player')!;
@@ -31,7 +31,7 @@ let story: HeroStory | undefined;
 
 document.querySelector('.watch')!.addEventListener('click', async () => {
   player.showModal();
-  wave.pause();
+  shapes.pause();
   if (story) {
     story.play();
     return;
@@ -40,7 +40,7 @@ document.querySelector('.watch')!.addEventListener('click', async () => {
   // it may have been closed, or opened twice, while loading
   if (player.open && !story) story = initHeroStory(player.querySelector<HTMLElement>('.hero--story')!, true);
 });
-player.addEventListener('close', () => { story?.stop(); wave.play(); });
+player.addEventListener('close', () => { story?.stop(); shapes.play(); });
 player.querySelector('.player__close')!.addEventListener('click', () => player.close());
 player.querySelector('a[href="#work"]')!.addEventListener('click', () => player.close());
 
