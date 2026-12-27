@@ -35,6 +35,9 @@ const circle = (from: Element, grow: boolean): Animation => {
   });
 };
 
+/** Runs `then` once the current state has been painted. */
+const afterPaint = (then: () => void) => requestAnimationFrame(() => requestAnimationFrame(then));
+
 /** Closes into the button, or into `into` when the button isn't what the visitor is going back to. */
 const shut = (into: Element = watch, then?: () => void) => {
   if (closing || !player.open) return;
@@ -42,9 +45,21 @@ const shut = (into: Element = watch, then?: () => void) => {
   story?.stop();
   const done = () => { player.close(); then?.(); };
   if (still.matches) return done();
-  if (mask) mask.reverse(); // still opening: turn back from here
-  else mask = circle(into, false);
+  const opening = !!mask;
+  if (!mask) {
+    mask = circle(into, false);
+    mask.pause();
+  }
   mask.onfinish = done;
+  const shrink = () => {
+    if (!closing) return; // already closed
+    player.classList.remove('is-covered');
+    if (opening) mask?.reverse(); // turn back from here
+    else mask?.play();
+  };
+  // The mask has to be in place before the page behind it comes back
+  if (player.classList.contains('is-covered')) afterPaint(shrink);
+  else shrink();
 };
 
 watch.addEventListener('click', async () => {
@@ -53,7 +68,14 @@ watch.addEventListener('click', async () => {
   player.showModal();
   if (!still.matches) {
     mask = circle(watch, true);
-    mask.onfinish = () => { mask?.cancel(); mask = undefined; };
+    mask.onfinish = () => {
+      player.classList.add('is-covered');
+      afterPaint(() => {
+        if (closing || !player.open) return;
+        mask?.cancel();
+        mask = undefined;
+      });
+    };
   }
   // The story waits for the circle to cover the screen, then begins
   const opened = performance.now() + (still.matches ? 0 : OPEN_MS);
@@ -71,6 +93,7 @@ player.addEventListener('close', () => {
   story?.stop();
   mask?.cancel();
   mask = undefined;
+  player.classList.remove('is-covered');
   closing = false;
 });
 player.querySelector('.player__close')!.addEventListener('click', () => shut());

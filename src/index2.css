@@ -100,6 +100,8 @@ html:not(.js) .watch { display: none; }
   width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; background: var(--night); color: var(--ink);
 }
 .player::backdrop { background: none; }
+/* Once the circle covers the screen the page behind goes dark too, so it can't flash through as the mask comes off */
+.player.is-covered::backdrop { background: #030712; }
 .player :focus-visible { outline-color: var(--accent); }
 .player .button { transition: background-color .15s ease, color .15s ease; }
 .player .button:hover { background: #FFFFFF; color: var(--night); }
