@@ -7,7 +7,7 @@
 import { Renderer } from './engine';
 import type { Rect } from './engine';
 import { CAPTIONS, CHAPTERS, END, FINAL, createStory } from './scenes';
-import { setTheme } from './palette';
+import { setTheme, theme } from './palette';
 import { Score } from './sound';
 import type { Caption } from './scenes';
 import { clamp, inCubic, outCubic } from './util';
@@ -78,17 +78,18 @@ function clearReveal(el: HTMLElement): void {
 }
 
 export interface HeroStory {
-  /** Plays from the beginning. */
-  play(): void;
+  /** Plays from the beginning, after `hold` seconds. */
+  play(hold?: number): void;
   /** Pauses and mutes. */
   stop(): void;
 }
 
 /**
  * Runs the story in `hero`. By default it plays once per session, or shows its final
- * frame for reduced motion. With `manual` the visitor asked for it, so it always plays.
+ * frame for reduced motion. With `manual` the visitor asked for it, so it always plays,
+ * after `hold` seconds.
  */
-export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | undefined {
+export function initHeroStory(hero: HTMLElement, manual = false, hold = 0): HeroStory | undefined {
   const q = <T extends HTMLElement>(sel: string) => hero.querySelector<T>(sel);
   const canvas = q<HTMLCanvasElement>('.hero__canvas');
   const copy = q('.hero__copy');
@@ -104,8 +105,9 @@ export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | un
     !captionHost || !finalEl || !toggle || !skip || !soundBtn || !chapterList
   ) return;
 
-  // data-theme="light" on the hero draws the story in ink on white
+  // data-theme="light" on the hero draws the story in ink on white. Labels use the page's own typeface
   setTheme(hero.dataset.theme === 'light' ? 'light' : 'dark');
+  theme.font = getComputedStyle(hero).fontFamily;
 
   let renderer: Renderer;
   try {
@@ -207,6 +209,7 @@ export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | un
 
   /** Cuts to story time t, dipping the canvas so formations don't teleport. */
   const jump = (t: number, play: boolean) => {
+    hold = 0;
     T = t;
     playing = play;
     complete = false;
@@ -310,7 +313,9 @@ export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | un
 
   const advance = (dt: number) => {
     A += dt;
-    if (playing) {
+    if (hold > 0) {
+      hold -= dt;
+    } else if (playing) {
       T += dt;
       if (T >= END) finish();
     }
@@ -318,7 +323,7 @@ export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | un
     renderer.yaw += (aimYaw - renderer.yaw) * ease;
     renderer.pitch += (aimPitch - renderer.pitch) * ease;
     draw();
-    score.update(T, playing, complete);
+    score.update(T, playing && hold <= 0, complete);
   };
 
   const frame = (now: number) => {
@@ -355,7 +360,7 @@ export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | un
   let wantSound = manual;
   const setSound = (want: boolean) => {
     if (want === score.on) return;
-    score.update(T, playing, complete);
+    score.update(T, playing && hold <= 0, complete);
     if (want) score.enable();
     else score.disable();
     const on = score.on;
@@ -387,10 +392,13 @@ export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | un
     }, { passive: true });
   }
 
-  new IntersectionObserver(([entry]) => {
-    inView = entry.isIntersecting;
-    wake();
-  }, { threshold: 0.02 }).observe(hero);
+  // The player says when it opens and closes; its circle would otherwise count as off screen
+  if (!manual) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      wake();
+    }, { threshold: 0.02 }).observe(hero);
+  }
 
   document.addEventListener('visibilitychange', wake);
 
@@ -457,13 +465,16 @@ export function initHeroStory(hero: HTMLElement, manual = false): HeroStory | un
   });
 
   return {
-    play() {
+    play(wait = 0) {
+      inView = true;
       measure();
       jump(0, true);
+      hold = wait;
       setSound(wantSound);
     },
     stop() {
       playing = false;
+      inView = false;
       setSound(false);
       updateControls();
     },

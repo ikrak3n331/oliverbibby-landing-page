@@ -15,19 +15,68 @@ const load = async () => { start = (await import('./hero/story')).initHeroStory;
 
 // Fetched ahead of time, because Safari only allows sound that starts in the same moment as the click
 addEventListener('load', () => setTimeout(load, 800));
-document.querySelector('.watch')!.addEventListener('click', async () => {
+
+// The dark screen opens through a circle that grows from the button, and closes back into it
+const OPEN_MS = 900;
+const CLOSE_MS = 750;
+const watch = document.querySelector<HTMLElement>('.watch')!;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let mask: Animation | undefined;
+let closing = false;
+
+const circle = (from: Element, grow: boolean): Animation => {
+  const b = from.getBoundingClientRect();
+  const x = b.left + b.width / 2;
+  const y = b.top + b.height / 2;
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const frames = [0, r].map(size => ({ clipPath: `circle(${size}px at ${x}px ${y}px)` }));
+  return player.animate(grow ? frames : frames.reverse(), {
+    duration: grow ? OPEN_MS : CLOSE_MS, easing: 'cubic-bezier(.7, 0, .3, 1)', fill: 'both',
+  });
+};
+
+/** Closes into the button, or into `into` when the button isn't what the visitor is going back to. */
+const shut = (into: Element = watch, then?: () => void) => {
+  if (closing || !player.open) return;
+  closing = true;
+  story?.stop();
+  const done = () => { player.close(); then?.(); };
+  if (still.matches) return done();
+  if (mask) mask.reverse(); // still opening: turn back from here
+  else mask = circle(into, false);
+  mask.onfinish = done;
+};
+
+watch.addEventListener('click', async () => {
+  if (player.open) return;
+  document.documentElement.style.setProperty('--scrollbar', `${innerWidth - document.documentElement.clientWidth}px`);
   player.showModal();
+  if (!still.matches) {
+    mask = circle(watch, true);
+    mask.onfinish = () => { mask?.cancel(); mask = undefined; };
+  }
+  // The story waits for the circle to cover the screen, then begins
+  const opened = performance.now() + (still.matches ? 0 : OPEN_MS);
+  const wait = () => Math.max(0, opened - performance.now()) / 1000;
   if (story) {
-    story.play();
+    story.play(wait());
     return;
   }
   if (!start) await load();
   // it may have been closed, or opened twice, while loading
-  if (player.open && !story) story = start!(player.querySelector<HTMLElement>('.hero--story')!, true);
+  if (player.open && !closing && !story) story = start!(player.querySelector<HTMLElement>('.hero--story')!, true, wait());
 });
-player.addEventListener('close', () => story?.stop());
-player.querySelector('.player__close')!.addEventListener('click', () => player.close());
-player.querySelector('a[href="#work"]')!.addEventListener('click', () => player.close());
+player.addEventListener('cancel', e => { e.preventDefault(); shut(); }); // Escape
+player.addEventListener('close', () => {
+  story?.stop();
+  mask?.cancel();
+  mask = undefined;
+  closing = false;
+});
+player.querySelector('.player__close')!.addEventListener('click', () => shut());
+// The page moves to the case studies behind the dark screen, which then closes into the link
+const toWork = player.querySelector('a[href="#work"]')!;
+toWork.addEventListener('click', () => shut(toWork, () => document.querySelector<HTMLElement>('#work')!.focus({ preventScroll: true })));
 
 // ── Pen drawings ─────────────────────────────────────────────
 initSketches();
