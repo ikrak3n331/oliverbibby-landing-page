@@ -88,6 +88,17 @@ html:not(.js) .watch { display: none; }
 .facts dt { font-size: .9375rem; color: var(--slate); }
 .facts dd { font-weight: 500; line-height: 1.45; text-wrap: balance; }
 
+/* Text coming in: a short slide up and a fade, once. src/reveal.ts runs it for everything below the first screen */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rise { opacity: 0; }
+  .rise.is-in { opacity: 1; animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .js .profile .body > *, .js .facts { animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .js .profile .lede { animation-delay: 80ms; }
+  .js .profile .support { animation-delay: 160ms; }
+  .js .profile .actions, .js .facts { animation-delay: 240ms; }
+}
+
 /* Animation player: a full-screen dark dialog, opened by Watch Animation. src/index2.ts opens and closes it
    through a circle, so the page has to stay visible, and still, behind it */
 .player {

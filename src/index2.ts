@@ -1,7 +1,8 @@
-// Behaviour for index2.html, the draft homepage: the top bar, the animation player, the pen drawings and the dunes behind Get in touch.
+// Behaviour for index2.html, the draft homepage: the top bar, the animation player, the text coming in, the pen drawings and the dunes behind Get in touch.
 import type { HeroStory } from './hero/story';
 import { initBar } from './bar';
 import { initDunes } from './dunes';
+import { initReveal } from './reveal';
 import { initSketches } from './sketches';
 
 // Stays away while the headline is on screen, so the name is never shown twice
@@ -100,6 +101,9 @@ player.querySelector('.player__close')!.addEventListener('click', () => shut());
 // The page moves to the case studies behind the dark screen, which then closes into the link
 const toWork = player.querySelector('a[href="#work"]')!;
 toWork.addEventListener('click', () => shut(toWork, () => document.querySelector<HTMLElement>('#work')!.focus({ preventScroll: true })));
+
+// ── Text coming in ───────────────────────────────────────────
+initReveal();
 
 // ── Pen drawings ─────────────────────────────────────────────
 initSketches();
