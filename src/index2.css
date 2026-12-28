@@ -88,16 +88,41 @@ html:not(.js) .watch { display: none; }
 .facts dt { font-size: .9375rem; color: var(--slate); }
 .facts dd { font-weight: 500; line-height: 1.45; text-wrap: balance; }
 
-/* Animation player: a full-screen dialog, opened by Watch Animation */
-.player { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; background: #FFFFFF; color: var(--ink); }
-.player::backdrop { background: #FFFFFF; }
-html:has(.player[open]) { overflow: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  .player[open] { animation: player-in .3s ease; }
-  @keyframes player-in { from { opacity: 0; } }
+/* Text coming in: a short slide up and a fade, once. src/reveal.ts runs it for everything below the first screen */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .rise { opacity: 0; }
+  .rise.is-in { opacity: 1; animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .js .profile .body > *, .js .facts { animation: rise .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .js .profile .lede { animation-delay: 80ms; }
+  .js .profile .support { animation-delay: 160ms; }
+  .js .profile .actions, .js .facts { animation-delay: 240ms; }
 }
+
+/* Animation player: a full-screen dark dialog, opened by Watch Animation. src/index2.ts opens and closes it
+   through a circle, so the page has to stay visible, and still, behind it */
+.player {
+  --night: #030712;
+  --ink: #F8FAFC;
+  --slate: #A3AEC0;
+  --rule: rgba(255, 255, 255, .2);
+  --accent: #A5B4FC;
+  color-scheme: dark;
+  width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden auto; overscroll-behavior: contain; background: var(--night); color: var(--ink);
+}
+.player::backdrop { background: none; }
+/* Once the circle covers the screen the page behind goes dark too, so it can't flash through as the mask comes off */
+.player.is-covered::backdrop { background: #030712; }
+.player :focus-visible { outline-color: var(--accent); }
+.player .button { transition: background-color .15s ease, color .15s ease; }
+.player .button:hover { background: #FFFFFF; color: var(--night); }
+.player .link:hover { color: var(--accent); }
+html:has(.player[open]) { overflow: hidden; }
+/* --scrollbar: the width the hidden scrollbar leaves behind */
+html:has(.player[open]) body { padding-right: var(--scrollbar, 0px); }
+html:has(.player[open]) .head { right: var(--scrollbar, 0px); }
 .player__close { position: absolute; top: 20px; right: calc(var(--edge) - 12px); z-index: 1; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: inherit; font: 500 1rem/1 var(--sans); cursor: pointer; transition: color .15s ease; }
-.player__close:hover { color: var(--blue); }
+.player__close:hover { color: var(--accent); }
 .player__close svg { width: 16px; height: 16px; }
 
 /* The canvas fills the space the copy leaves free, and the copy moves left, right or
@@ -122,7 +147,7 @@ html:has(.player[open]) { overflow: hidden; }
 .story[data-align='center'] .story__captions { min-height: 3.45em; }
 .story__caption { grid-area: 1 / 1; align-self: start; text-wrap: balance; }
 .story__word { display: inline-block; will-change: transform, opacity, filter; }
-.story__caption em { font-style: normal; color: var(--blue); }
+.story__caption em { font-style: normal; color: var(--accent); }
 
 /* Where the story lands */
 .hero__final { align-self: center; justify-self: start; width: min(100%, var(--story-col)); }
@@ -136,8 +161,8 @@ html:has(.player[open]) { overflow: hidden; }
 .story-controls { grid-area: controls; display: none; align-items: center; gap: 12px; width: min(100%, 460px); }
 .is-story .story-controls { display: flex; }
 .story-controls button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.story-controls .story-controls__toggle, .story-controls .story-controls__sound { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 2px; background: #FFFFFF; transition: border-color .15s ease, color .15s ease; }
-.story-controls .story-controls__toggle:hover, .story-controls .story-controls__sound:hover { border-color: var(--blue); color: var(--blue); }
+.story-controls .story-controls__toggle, .story-controls .story-controls__sound { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--rule); border-radius: 2px; background: var(--night); transition: border-color .15s ease, color .15s ease; }
+.story-controls .story-controls__toggle:hover, .story-controls .story-controls__sound:hover { border-color: var(--accent); color: var(--accent); }
 .story-controls__toggle svg, .story-controls__sound svg { grid-area: 1 / 1; width: 17px; height: 17px; fill: currentColor; opacity: 0; transition: opacity .15s ease; }
 .story-controls__toggle[data-state='pause'] .icon-pause,
 .story-controls__toggle[data-state='play'] .icon-play,
@@ -150,9 +175,9 @@ html:has(.player[open]) { overflow: hidden; }
 .story-chapter__bar { display: block; height: 2px; overflow: hidden; background: var(--rule); transition: background-color .15s ease; }
 .story-chapter:hover .story-chapter__bar { background: #94A3B8; }
 .story-chapter__fill { display: block; height: 100%; background: var(--ink); transform-origin: left; transform: scaleX(0); }
-.story-chapter.is-active .story-chapter__fill { background: var(--blue); }
+.story-chapter.is-active .story-chapter__fill { background: var(--accent); }
 .story-controls .story-controls__skip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: .9375rem; font-weight: 500; white-space: nowrap; transition: color .15s ease, opacity .3s ease; }
-.story-controls__skip:hover { color: var(--blue); }
+.story-controls__skip:hover { color: var(--accent); }
 .story-controls__skip svg { width: 14px; height: 14px; }
 .is-final .story-controls__skip { opacity: 0; pointer-events: none; }
 
@@ -175,7 +200,7 @@ html:has(.player[open]) { overflow: hidden; }
 .four p { margin-top: 8px; max-width: 32em; color: var(--slate); }
 
 /* Outcomes */
-#work { scroll-margin-top: 0; }
+#work { scroll-margin-top: 0; outline: 0; }
 /* The table's columns sit on the page grid: engagement names fill the label column */
 .ledger { grid-column: 1 / -1; display: block; margin-top: clamp(36px, 4vw, 56px); text-align: left; font-size: 1rem; line-height: 1.5; }
 .ledger thead, .ledger tbody { display: block; }
