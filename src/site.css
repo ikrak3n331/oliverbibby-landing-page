@@ -147,7 +147,7 @@ html:has(.player[open]) .head { right: var(--scrollbar, 0px); }
 .story[data-align='center'] .story__captions { min-height: 3.45em; }
 .story__caption { grid-area: 1 / 1; align-self: start; text-wrap: balance; }
 .story__word { display: inline-block; will-change: transform, opacity, filter; }
-.story__caption em { font-style: normal; color: var(--accent); }
+.story__caption em { font-style: normal; } /* marked words keep the colour of the rest; the dark backup styles them */
 
 /* Where the story lands */
 .hero__final { align-self: center; justify-self: start; width: min(100%, var(--story-col)); }
