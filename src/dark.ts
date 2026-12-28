@@ -2,7 +2,7 @@
 // OLIVER BIBBY PORTFOLIO — JAVASCRIPT/TYPESCRIPT
 // ============================================================
 
-import './style.css';
+import './dark.css';
 
 // ── Animated Hero Story ───────────────────────────────────────
 // Loaded on demand so the other pages don't pay for it.
@@ -47,7 +47,7 @@ document.querySelectorAll('.fade-up').forEach((el) => {
 });
 
 // ── Smooth Anchors Scrolling ────────────────────────────────────
-document.querySelectorAll('a[href^="/#"], a[href^="#"]').forEach((link) => {
+document.querySelectorAll('a[href^="/dark/#"], a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (e) => {
     const hash = (link as HTMLAnchorElement).hash;
     const target = document.querySelector(hash);

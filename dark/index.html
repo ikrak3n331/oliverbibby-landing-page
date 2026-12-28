@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" /><!-- backup of the old dark site, kept at /dark/ -->
+  <title>Oliver Bibby — Design Lead</title>
+  <meta name="description"
+    content="Oliver Bibby is a Design Lead specialising in UX strategy, product design, and design systems. Based in Melbourne, working globally." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  
+  <!-- Link to the main typescript logic -->
+  <script type="module" src="/src/dark.ts"></script>
+</head>
+
+<body>
+
+  <!-- Decorative Glowing Background Mesh Blobs -->
+  <div class="mesh-bg">
+    <div class="blob blob--violet"></div>
+    <div class="blob blob--blue"></div>
+    <div class="blob blob--indigo"></div>
+  </div>
+
+  <!-- ── Floating Logo ── -->
+  <div class="logo-fixed">
+    <a href="/dark/">
+      <img src="/logo.svg" alt="Oliver Logo" class="logo-img" />
+    </a>
+  </div>
+
+  <!-- ── Navigation (Floating Bottom Pill Dock) ── -->
+  <nav class="nav" id="redesign-nav">
+    <ul class="nav__links">
+      <li><a href="/dark/#about" class="nav-link-item active">Home</a></li>
+      <li><a href="/dark/#work" class="nav-link-item">Case Studies</a></li>
+      <li><a href="/dark/contact.html" class="nav-link-item">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── Hero Section (animated story: src/hero) ── -->
+  <section class="hero hero--story" id="about" aria-labelledby="hero-title">
+    <canvas class="hero__canvas" aria-hidden="true"></canvas>
+    <div class="container hero__layout">
+      <div class="story-controls" role="group" aria-label="Intro animation">
+        <button type="button" class="story-controls__toggle" data-state="pause" aria-label="Pause intro">
+          <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1" /><rect x="9.5" y="2.5" width="3" height="11" rx="1" /></svg>
+          <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4a.8.8 0 0 0 1.2.7l8.3-5.2a.8.8 0 0 0 0-1.4L5.7 2.1a.8.8 0 0 0-1.2.7Z" /></svg>
+          <svg class="icon-replay" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.1 6.2A5.2 5.2 0 1 1 2.8 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /><path d="M2.2 2.6v4h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="story-controls__sound" data-state="off" aria-pressed="false" aria-label="Turn sound on">
+          <svg class="icon-sound-off" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6Z" /><path d="m11 6.2 3.6 3.6m0-3.6L11 9.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+          <svg class="icon-sound-on" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6v4h2.6L8.5 13V3L5.1 6Z" /><path d="M10.8 5.6a3.4 3.4 0 0 1 0 4.8M12.6 3.9a5.8 5.8 0 0 1 0 8.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+        </button>
+        <ol class="story-controls__chapters"></ol>
+        <button type="button" class="story-controls__skip">
+          Skip intro
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9m0 0L8.5 4.5M12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </div>
+      <div class="hero__spacer" aria-hidden="true"></div>
+      <div class="hero__copy">
+        <!-- Story captions, built from src/hero/scenes.ts (decorative; the script is repeated below for screen readers) -->
+        <div class="story" data-align="left" aria-hidden="true">
+          <div class="story__captions"></div>
+        </div>
+
+        <!-- Final frame of the story; also the hero without JavaScript or with reduced motion -->
+        <div class="hero__final">
+          <h1 class="hero__title h1" id="hero-title">
+            <span class="hero__title-line" data-step="1">I’m Oliver Bibby.</span>
+            <span class="hero__title-line" data-step="2">Let’s make something <span class="highlight-text font-serif">amazing</span>.</span>
+          </h1>
+          <p class="hero__lede lead" data-step="3">
+            Melbourne-based experience leader connecting people, technology and strategy to create better digital experiences.
+          </p>
+          <div class="hero__actions" data-step="4">
+            <a href="/dark/#work" class="btn btn--primary" id="view-work-btn">Explore Case Studies</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sr-only">
+      <p>Great digital systems don’t happen in a vacuum. They happen when clear project direction and empowered people move together.</p>
+      <p>As an Experience Lead my role goes far beyond the screen. I partner closely with leadership, product managers, project managers, and developers, turning complex, competing priorities into a single, connected vision.</p>
+      <p>I map out where we are today and forecast where we need to be tomorrow. By untangling current-state bottlenecks and architecting future-state blueprints, I establish the governance, design frameworks, and best practices that allow enterprise platforms to scale seamlessly.</p>
+      <p>Because true UX leadership isn’t just about designing systems, it’s about empowering and elevating the people who build them. I manage project direction and team growth hand-in-hand, mentoring and upskilling UX designers so everyone has the clarity, capability, and confidence to deliver their best work.</p>
+    </div>
+  </section>
+
+  <!-- ── Logo Marquee ── -->
+  <section class="marquee-section">
+    <div class="container">
+      <p class="marquee-section__label fade-up">Trusted by leading organisations globally</p>
+    </div>
+    <div class="marquee-track">
+      <div class="marquee-inner">
+        <!-- Set 1 -->
+        <img src="/nestle.svg" alt="Nestle" class="marquee-logo" />
+        <img src="/bupawhite.svg" alt="Bupa" class="marquee-logo" />
+        <img src="/jeep.png" alt="Jeep" class="marquee-logo" />
+        <img src="/specsavers.svg" alt="Specsavers" class="marquee-logo" />
+        <img src="/officeworks.svg" alt="Officeworks" class="marquee-logo" />
+        <img src="/target.svg" alt="Target" class="marquee-logo" />
+        <img src="/alfaromeo.svg" alt="Alfa Romeo" class="marquee-logo" />
+        <img src="/logoao.png" alt="AO" class="marquee-logo" />
+        <img src="/telstra.png" alt="Telstra" class="marquee-logo" />
+
+        <!-- Set 2 (duplicate for seamless loop) -->
+        <img src="/nestle.svg" alt="Nestle" class="marquee-logo" />
+        <img src="/bupawhite.svg" alt="Bupa" class="marquee-logo" />
+        <img src="/jeep.png" alt="Jeep" class="marquee-logo" />
+        <img src="/specsavers.svg" alt="Specsavers" class="marquee-logo" />
+        <img src="/officeworks.svg" alt="Officeworks" class="marquee-logo" />
+        <img src="/target.svg" alt="Target" class="marquee-logo" />
+        <img src="/alfaromeo.svg" alt="Alfa Romeo" class="marquee-logo" />
+        <img src="/logoao.png" alt="AO" class="marquee-logo" />
+        <img src="/telstra.png" alt="Telstra" class="marquee-logo" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Key Focus Areas (Services) ── -->
+  <section class="section services-section" id="services">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div>
+          <span class="section-tag font-serif">Areas of Expertise</span>
+          <h2 class="h2 section-title">Architecting systems that scale</h2>
+        </div>
+        <p class="lead section-desc">
+          Building digital infrastructure that bridges the gap between complex engineering, beautiful interface design, and real-world business objectives.
+        </p>
+      </div>
+      
+      <div class="services-grid">
+        <!-- Card 1 -->
+        <div class="service-card fade-up">
+          <div class="service-card__icon-wrap">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="h3 service-card__title">Collaboration</h3>
+          <p class="service-card__desc">
+            Bringing together users, executive stakeholders, and engineering teams to co-design systems that are intuitive, accessible, and high-performing.
+          </p>
+          <div class="service-card__footer">
+            <span class="service-card__pill">Workshops</span>
+            <span class="service-card__pill">User Research</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card fade-up delay-1">
+          <div class="service-card__icon-wrap">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+              <polyline points="2 17 12 22 22 17"/>
+              <polyline points="2 12 12 17 22 12"/>
+            </svg>
+          </div>
+          <h3 class="h3 service-card__title">Frameworks</h3>
+          <p class="service-card__desc">
+            Defining robust design systems, component libraries, and guidelines that align design and development cycles for ultimate consistency.
+          </p>
+          <div class="service-card__footer">
+            <span class="service-card__pill">Design Systems</span>
+            <span class="service-card__pill">Figma Library</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card fade-up delay-2">
+          <div class="service-card__icon-wrap">
+            <svg class="service-card__icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <h3 class="h3 service-card__title">Services</h3>
+          <p class="service-card__desc">
+            Mapping service workflows and data layers to optimize transactions, lower operational cost, and improve overall customer journeys.
+          </p>
+          <div class="service-card__footer">
+            <span class="service-card__pill">Service Design</span>
+            <span class="service-card__pill">UX Strategy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Selected Case Studies (Bento Grid) ── -->
+  <section class="section work-section" id="work">
+    <div class="container">
+      <div class="section-header fade-up">
+        <div>
+          <span class="section-tag font-serif">Selected Works</span>
+          <h2 class="h2 section-title">Real problems, solved at scale</h2>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Card 1 -->
+        <a href="/dark/work/ripple-system.html" class="bento-card bento-card--col4 fade-up" id="work-ripple">
+          <div class="bento-card__bg-glow"></div>
+          <div class="bento-card__image-container">
+            <img src="/work/ripple/ripple1.jpg" alt="Ripple Extended Design System" class="bento-card__img" />
+          </div>
+          <div class="bento-card__content">
+            <div class="bento-card__meta">
+              <span class="bento-card__tag">Case Study</span>
+              <span class="bento-card__year">2025</span>
+            </div>
+            <h3 class="h3 bento-card__title">Ripple Extended Design System</h3>
+            <p class="bento-card__desc">
+              A comprehensive visual language and digital infrastructure built for the Victorian Department of Education, scaling to hundreds of websites.
+            </p>
+            <span class="bento-card__arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="/dark/work/connected-experience.html" class="bento-card bento-card--col4 fade-up delay-1" id="work-connected">
+          <div class="bento-card__bg-glow"></div>
+          <div class="bento-card__image-container">
+            <img src="/work/connected/Connected-Experience-1-Department-of-Education.jpg" alt="The Connected Experience" class="bento-card__img" />
+          </div>
+          <div class="bento-card__content">
+            <div class="bento-card__meta">
+              <span class="bento-card__tag">UX Strategy</span>
+              <span class="bento-card__year">2024</span>
+            </div>
+            <h3 class="h3 bento-card__title">The Connected Experience</h3>
+            <p class="bento-card__desc">Reimagining digital journeys for millions of citizens.</p>
+            <span class="bento-card__arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="/dark/work/student-travel.html" class="bento-card bento-card--col4 fade-up delay-2" id="work-student">
+          <div class="bento-card__bg-glow"></div>
+          <div class="bento-card__image-container">
+            <img src="/work/sts/sts1.jpg" alt="Student Travel System" class="bento-card__img" />
+          </div>
+          <div class="bento-card__content">
+            <div class="bento-card__meta">
+              <span class="bento-card__tag">Service Design</span>
+              <span class="bento-card__year">2024</span>
+            </div>
+            <h3 class="h3 bento-card__title">Student Travel System</h3>
+            <p class="bento-card__desc">Streamlining transit application infrastructure for student services.</p>
+            <span class="bento-card__arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="/dark/work/work-based-learning.html" class="bento-card bento-card--col6 fade-up delay-1" id="work-wbl">
+          <div class="bento-card__bg-glow"></div>
+          <div class="bento-card__image-container">
+            <img src="/work/wbl/wbl01.jpg" alt="Work-based Learning" class="bento-card__img" />
+          </div>
+          <div class="bento-card__content">
+            <div class="bento-card__meta">
+              <span class="bento-card__tag">Education</span>
+              <span class="bento-card__year">2023</span>
+            </div>
+            <h3 class="h3 bento-card__title">Work-based Learning</h3>
+            <span class="bento-card__arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+
+        <!-- Card 5 -->
+        <a href="/dark/work/target-microsite.html" class="bento-card bento-card--col6 fade-up delay-2" id="work-target">
+          <div class="bento-card__bg-glow"></div>
+          <div class="bento-card__image-container">
+            <img src="/brands.png" alt="Target Sustainability Microsite" class="bento-card__img" />
+          </div>
+          <div class="bento-card__content">
+            <div class="bento-card__meta">
+              <span class="bento-card__tag">Campaign</span>
+              <span class="bento-card__year">2023</span>
+            </div>
+            <h3 class="h3 bento-card__title">Target Sustainability</h3>
+            <span class="bento-card__arrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Philosophical Blueprint ── -->
+  <section class="section blueprint-section">
+    <div class="container">
+      <div class="blueprint-grid">
+        <div class="blueprint-info fade-up">
+          <span class="section-tag font-serif">Philosophy</span>
+          <h2 class="h2 section-title">Design with principles</h2>
+          <p class="blueprint-lead">
+            Great systems aren't just built; they are nurtured. My philosophy centers on creating structures that remain useful and respectful over decades.
+          </p>
+          
+          <div class="blueprint-list">
+            <div class="blueprint-item">
+              <span class="blueprint-num">01</span>
+              <div>
+                <h4 class="blueprint-item-title">Integrity in Action</h4>
+                <p class="blueprint-item-desc">Designing systems that present truth, respect data, and empower direct human choice.</p>
+              </div>
+            </div>
+            <div class="blueprint-item">
+              <span class="blueprint-num">02</span>
+              <div>
+                <h4 class="blueprint-item-title">Quiet Authority</h4>
+                <p class="blueprint-item-desc">Using calm, intuitive visual flows that guide without demanding excessive user attention.</p>
+              </div>
+            </div>
+            <div class="blueprint-item">
+              <span class="blueprint-num">03</span>
+              <div>
+                <h4 class="blueprint-item-title">Scalable Infrastructure</h4>
+                <p class="blueprint-item-desc">Designing every component with its future growth and developer integration in mind.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="blueprint-quote-wrap fade-up delay-1">
+          <div class="quote-card">
+            <span class="quote-mark">“</span>
+            <blockquote class="blueprint-quote font-serif">
+              The role of a design leader is not just to negotiate challenges, but to architect collaborative spaces where organisational consensus is reached. <br><br>In systems design, this means crafting frameworks and guidelines that are as humanly resilient as they are technically sound.
+            </blockquote>
+            <cite class="quote-author">— Oliver Bibby</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Section ── -->
+  <section class="section cta-section">
+    <div class="container fade-up">
+      <div class="cta-card-wrapper">
+        <div class="cta-glow"></div>
+        <div class="cta-card">
+          <h2 class="h2 cta-card__title">Have a complex system challenge?</h2>
+          <p class="cta-card__desc">
+            Whether you are launching a global design system, restructuring product architectures, or looking for strategic leadership, let's start a conversation.
+          </p>
+          <div class="cta-card__actions">
+            <a href="/dark/contact.html" class="btn btn--primary" id="cta-contact-btn">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+</body>
+
+</html>

@@ -1,164 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Advertising — Oliver Bibby</title>
-  <meta name="description" content="Building a unified design system for Telstra's digital product suite — bringing consistency, speed, and clarity to a complex multi-app ecosystem." />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script type="module" src="/src/main.ts"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategic Advertising | Oliver Bibby</title>
+<meta name="description" content="A unified design system for Telstra’s digital product suite.">
+<link rel="icon" href="/icon.ico" sizes="32x32">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..600&family=Source+Serif+4:opsz,wght@8..60,300..500&display=swap">
+<link rel="stylesheet" href="/src/site.css">
+<link rel="stylesheet" href="/src/pages.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="/src/pages.ts"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- Decorative Glowing Background Mesh Blobs -->
-  <div class="mesh-bg">
-    <div class="blob blob--violet"></div>
-    <div class="blob blob--blue"></div>
-    <div class="blob blob--indigo"></div>
-  </div>
-
-  <!-- ── Floating Logo ── -->
-  <div class="logo-fixed">
-    <a href="/">
-      <img src="/logo.svg" alt="Oliver Logo" class="logo-img" />
-    </a>
-  </div>
-
-  <!-- ── Navigation (Floating Bottom Pill Dock) ── -->
-  <nav class="nav" id="redesign-nav">
-    <ul class="nav__links">
-      <li><a href="/#about" class="nav-link-item">Home</a></li>
-      <li><a href="/#work" class="nav-link-item active">Case Studies</a></li>
-      <li><a href="/contact.html" class="nav-link-item">Contact</a></li>
-    </ul>
+<header class="head show">
+  <a class="logo" href="/"><img src="/oliver-bibby.svg" width="151" height="30" alt="Oliver Bibby, home"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/#work" aria-current="true">Case Studies</a>
+    <a href="/contact.html">Contact</a>
   </nav>
+</header>
 
-  <!-- ── Work Hero ── -->
-  <section class="section" style="padding-top: calc(var(--nav-height) + 60px); padding-bottom: 40px;">
-    <div class="container">
-      <div class="hero__inner" style="margin-bottom: 48px;">
-        <div class="hero__badge fade-up" style="margin-bottom: 16px;">
-          <span class="badge-dot"></span>
-          <span class="badge-text">Design Systems · UX · 2023</span>
-        </div>
-        <h1 class="hero__headline h1 fade-up delay-1" style="margin-bottom: 0;">
-          Strategic <span class="highlight-text font-serif">Advertising</span>.
-        </h1>
-      </div>
-      <div class="fade-up delay-2" style="overflow: hidden; border-radius: 20px; border: 1px solid var(--card-border); box-shadow: 0 10px 35px rgba(0,0,0,0.3);">
-        <div class="placeholder placeholder--ratio-21-9" style="min-height:400px; border-radius: 0;"></div>
-      </div>
+<main id="main">
+  <section class="row opener" aria-labelledby="title">
+    <h1 id="title">Strategic Advertising</h1>
+    <dl class="facts facts--across">
+      <div><dt>Client</dt><dd>Telstra</dd></div>
+      <div><dt>Timeline</dt><dd>12 Weeks</dd></div>
+      <div><dt>Services</dt><dd>Design Systems, UX</dd></div>
+      <div><dt>Website</dt><dd><a class="link" href="https://telstra.com.au" target="_blank" rel="noopener">telstra.com.au</a></dd></div>
+      <div><dt>Topic</dt><dd>Design Systems, 2023</dd></div>
+    </dl>
+  </section>
+
+  <div class="row text">
+    <blockquote class="pull"><p>“Telstra’s digital products had grown without a shared foundation. Each team was solving the same problems independently. We needed a single source of truth — a design system that would scale across every surface.”</p></blockquote>
+  </div>
+
+  <section class="row text" aria-labelledby="overview">
+    <h2 id="overview">Overview</h2>
+    <div class="prose">
+      <p>I was brought in to audit Telstra’s existing digital product suite and lead the creation of a token-based design system across their consumer and enterprise apps. Working alongside four platform teams and three agencies, I facilitated the consolidation of over 200 unique UI components into a shared, Figma-connected component library — with corresponding React and native implementations.</p>
     </div>
   </section>
 
-  <!-- ── Metadata Bar ── -->
-  <section
-    style="padding: 28px 0; border-top: 1px solid rgba(255, 255, 255, 0.08); border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(17, 24, 39, 0.4); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-    <div class="container">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 32px; text-align: left;">
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Client</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Telstra</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Timeline</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            12 Weeks</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Services</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--text-color);">
-            Design Systems, UX</p>
-        </div>
-        <div>
-          <p class="form-label" style="font-size: 0.7rem; margin-bottom: 6px;">Website</p>
-          <p style="font-family: var(--font-sans); font-weight: 500; font-size: 1rem; color: var(--accent);">
-            <a href="https://telstra.com.au" target="_blank" rel="noopener">telstra.com.au ↗</a></p>
-        </div>
-      </div>
+  <section class="row text" aria-labelledby="situation">
+    <h2 id="situation">Situation</h2>
+    <div class="prose">
+      <p>Without a shared design language, the digital products suffered from visual inconsistency and duplicated engineering effort. Users experienced jarring transitions between apps, and design-to-dev handoff was slow and error-prone.</p>
     </div>
   </section>
 
-  <!-- ── Project Intro ── -->
-  <div class="container">
-    <div class="project-intro">
-      <div class="fade-up">
-        <div class="project-intro__logo">Telstra</div>
-      </div>
-      <div class="fade-up delay-1">
-        <blockquote class="project-intro__quote">
-          "Telstra's digital products had grown without a shared foundation. Each team was solving the same problems independently. We needed a single source of truth — a design system that would scale across every surface."
-        </blockquote>
-        <p style="margin-top:28px; color:var(--text-muted); font-size:0.95rem; line-height:1.8;">
-          I was brought in to audit Telstra's existing digital product suite and lead the creation of a token-based design system across their consumer and enterprise apps. Working alongside four platform teams and three agencies, I facilitated the consolidation of over 200 unique UI components into a shared, Figma-connected component library — with corresponding React and native implementations.
-        </p>
-      </div>
+  <section class="row text" aria-labelledby="task">
+    <h2 id="task">Task</h2>
+    <div class="prose">
+      <p>Establish a unified design system that would scale across every surface, consolidating over 200 unique UI components into a shared library.</p>
     </div>
-  </div>
+  </section>
 
-  <!-- ── Situation / Task / Action / Result ── -->
-  <div class="container">
-    <div class="star-section" style="max-width: 800px; margin: 60px 0;">
-      
-      <div class="star-block fade-up" style="margin-bottom: 48px;">
-        <h3 class="h3" style="font-size: 1.5rem; margin-bottom: 12px;">Situation</h3>
-        <p style="color:var(--text-muted); font-size:1.05rem; line-height:1.8;">Without a shared design language, the digital products suffered from visual inconsistency and duplicated engineering effort. Users experienced jarring transitions between apps, and design-to-dev handoff was slow and error-prone.</p>
-      </div>
-
-      <div class="star-block fade-up delay-1" style="margin-bottom: 48px;">
-        <h3 class="h3" style="font-size: 1.5rem; margin-bottom: 12px;">Task</h3>
-        <p style="color:var(--text-muted); font-size:1.05rem; line-height:1.8;">Establish a unified design system that would scale across every surface, consolidating over 200 unique UI components into a shared library.</p>
-      </div>
-
-      <div class="star-block fade-up delay-2" style="margin-bottom: 48px;">
-        <h3 class="h3" style="font-size: 1.5rem; margin-bottom: 12px;">Action</h3>
-        <p style="color:var(--text-muted); font-size:1.05rem; line-height:1.8;">We established a three-tier token architecture (Global → Semantic → Component) and built a cross-platform component library in Figma, React, and React Native. A comprehensive Storybook and documentation site ensured consistent adoption across all teams.</p>
-      </div>
-
-      <div class="star-block fade-up delay-3">
-        <h3 class="h3" style="font-size: 1.5rem; margin-bottom: 12px;">Result</h3>
-        <p style="color:var(--text-muted); font-size:1.05rem; line-height:1.8;">Within six months of launch, the design system was adopted by all major product lines with zero breaking divergence. Design-to-dev handoff time dropped by 60%, and QA consistency scores improved significantly.</p>
-      </div>
-
+  <section class="row text" aria-labelledby="action">
+    <h2 id="action">Action</h2>
+    <div class="prose">
+      <p>We established a three-tier token architecture (Global → Semantic → Component) and built a cross-platform component library in Figma, React, and React Native. A comprehensive Storybook and documentation site ensured consistent adoption across all teams.</p>
     </div>
-  </div>
+  </section>
 
-  <!-- ── Gallery ── -->
-  <div class="container">
-    <div class="gallery">
-      <div class="gallery__full fade-up">
-        <div class="placeholder placeholder--dark placeholder--ratio-16-9" style="min-height:480px;"></div>
-      </div>
-      <div class="gallery__split fade-up delay-1">
-        <div class="placeholder placeholder--ratio-4-3" style="min-height:300px;"></div>
-        <div class="placeholder placeholder--ratio-4-3" style="min-height:300px;"></div>
-      </div>
-      <div class="gallery__full fade-up">
-        <div class="placeholder placeholder--ratio-16-9" style="min-height:480px;"></div>
-      </div>
-      <div class="gallery__split fade-up delay-1">
-        <div class="placeholder placeholder--dark placeholder--ratio-1-1" style="min-height:300px;"></div>
-        <div class="placeholder placeholder--ratio-1-1" style="min-height:300px;"></div>
-      </div>
+  <section class="row text" aria-labelledby="result">
+    <h2 id="result">Result</h2>
+    <div class="prose">
+      <p>Within six months of launch, the design system was adopted by all major product lines with zero breaking divergence. Design-to-dev handoff time dropped by 60%, and QA consistency scores improved significantly.</p>
     </div>
-  </div>
+  </section>
 
-  <!-- ── Project Nav ── -->
-  <div class="container">
-    <div class="project-nav fade-up">
-      <div class="project-nav__cta">
-        <h2 class="h2">Ready to establish an authoritative digital presence.</h2>
-        <a href="/contact.html" class="btn btn--primary btn--lg" style="margin-top:24px;">Review Strategy →</a>
-      </div>
-      <div class="project-nav__next">
-        <p class="project-nav__next-label">Next Project</p>
-        <a href="/work/nab.html" class="project-nav__next-title">NAB Digital Banking →</a>
-      </div>
-    </div>
-  </div>
-
-
+  <nav class="row next" aria-label="Next case study">
+    <p class="label">Next case study</p>
+    <p class="body"><a href="/work/ripple-system.html">Ripple Extended Design System</a></p>
+  </nav>
+</main>
 
 </body>
 </html>

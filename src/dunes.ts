@@ -1,7 +1,7 @@
 // The soft desert dunes behind Get in touch on the homepage: long curving ridges with the sun low behind them, drifting slowly.
 // The dunes rise under the cursor, and the view and the light shift a little to follow it.
 // Decoration only: they are hidden from screen readers, never take a click, and hold still for reduced motion.
-// To make them lighter or stronger, change --dunes in index2.css.
+// To make them lighter or stronger, change --dunes in site.css.
 import { clamp } from './hero/util';
 
 const COLS = 255, ROWS = 255; // the most points a simple grid can have
