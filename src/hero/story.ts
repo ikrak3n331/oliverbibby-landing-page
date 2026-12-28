@@ -211,6 +211,7 @@ export function initHeroStory(hero: HTMLElement, manual = false, hold = 0): Hero
   const jump = (t: number, play: boolean) => {
     hold = 0;
     T = t;
+    renderer.makeSprites();
     playing = play;
     complete = false;
     if (T >= END) finish();
