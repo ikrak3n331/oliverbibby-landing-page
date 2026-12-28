@@ -247,7 +247,7 @@ html:has(.player[open]) .head { right: var(--scrollbar, 0px); }
 
 /* Contact, with the soft desert dunes behind it (src/dunes.ts). They run the full width of the screen and fade up
    from white on the left, so the words stay clear. --dunes is how strong the shading is */
-.contact { position: relative; isolation: isolate; padding-bottom: clamp(120px, 15vw, 220px); }
+.contact, .next { position: relative; isolation: isolate; padding-bottom: clamp(120px, 15vw, 220px); }
 .dunes {
   --dunes: .27;
   position: absolute; top: 0; left: calc(var(--edge) * -1); z-index: -1; width: calc(100% + var(--edge) * 2); height: 100%;

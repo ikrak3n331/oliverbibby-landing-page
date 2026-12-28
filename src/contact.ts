@@ -1,8 +1,5 @@
-// The contact page: the dunes behind it, and sending the form without leaving the page.
+// The contact page: sending the form without leaving the page.
 import './pages';
-import { initDunes } from './dunes';
-
-initDunes(document.querySelector<HTMLElement>('.contact')!);
 
 const form = document.querySelector<HTMLFormElement>('.form')!;
 const sent = document.querySelector<HTMLElement>('.sent')!;

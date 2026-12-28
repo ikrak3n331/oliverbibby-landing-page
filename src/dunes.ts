@@ -1,4 +1,4 @@
-// The soft desert dunes behind Get in touch on the homepage: long curving ridges with the sun low behind them, drifting slowly.
+// The soft desert dunes behind the foot of every page: long curving ridges with the sun low behind them, drifting slowly.
 // The dunes rise under the cursor, and the view and the light shift a little to follow it.
 // Decoration only: they are hidden from screen readers, never take a click, and hold still for reduced motion.
 // To make them lighter or stronger, change --dunes in site.css.

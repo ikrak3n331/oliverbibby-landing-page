@@ -30,7 +30,7 @@
 .shots img { width: 100%; height: auto; }
 
 /* Next case study */
-.next { align-items: baseline; }
+.next { align-items: baseline; align-content: start; min-height: clamp(400px, 34vw, 560px); } /* tall enough for the dunes */
 .next a { justify-self: start; font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.15; letter-spacing: -.02em; text-decoration-thickness: 1px; text-decoration-color: #94A3B8; text-underline-offset: .16em; transition: color .15s ease, text-decoration-color .15s ease; }
 .next a:hover { color: var(--blue); text-decoration-color: currentColor; }
 
