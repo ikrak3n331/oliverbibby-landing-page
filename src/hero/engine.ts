@@ -60,10 +60,17 @@ type SpacedContext = CanvasRenderingContext2D & { letterSpacing: string };
 const SPRITE = 64;
 const MAX_PIXELS = 4_200_000;
 
+/** Sprites are painted once and reused, so one that the browser resets has to be painted again or its dots vanish. */
 function makeSprite(r: number, g: number, b: number): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = c.height = SPRITE;
+  c.addEventListener('contextrestored', () => paintSprite(c, r, g, b)); // the graphics card was reset
+  return paintSprite(c, r, g, b);
+}
+
+function paintSprite(c: HTMLCanvasElement, r: number, g: number, b: number): HTMLCanvasElement {
   const x = c.getContext('2d')!;
+  x.clearRect(0, 0, SPRITE, SPRITE);
   const h = SPRITE / 2;
   const grad = x.createRadialGradient(h, h, 0, h, h, h);
   if (!theme.glow) {
@@ -91,7 +98,7 @@ function makeSprite(r: number, g: number, b: number): HTMLCanvasElement {
 export class Renderer {
   readonly canvas: HTMLCanvasElement;
   readonly ctx: CanvasRenderingContext2D;
-  readonly sprites: HTMLCanvasElement[];
+  sprites: HTMLCanvasElement[] = [];
   readonly D = 4; // perspective distance in world units
 
   view: View = {
@@ -135,8 +142,13 @@ export class Renderer {
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('2D canvas unavailable');
     this.ctx = ctx;
-    this.sprites = RAMP.map(([r, g, b]) => makeSprite(r, g, b));
+    this.makeSprites();
     this.spacing = 'letterSpacing' in ctx;
+  }
+
+  /** Paints the dots afresh. Cheap, so it also runs at every start and jump, for browsers that don't report a reset. */
+  makeSprites(): void {
+    this.sprites = RAMP.map(([r, g, b]) => makeSprite(r, g, b));
   }
 
   resize(w: number, h: number, layout: Layout): void {
