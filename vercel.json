@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/index2.html", "destination": "/", "permanent": false }
+  ]
+}

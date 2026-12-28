@@ -1,4 +1,4 @@
-// Behaviour for index2.html, the draft homepage: the top bar, the animation player, the text coming in, the pen drawings and the dunes behind Get in touch.
+// Behaviour for index.html, the homepage: the top bar, the animation player, the text coming in, the pen drawings and the dunes behind Get in touch.
 import type { HeroStory } from './hero/story';
 import { initBar } from './bar';
 import { initDunes } from './dunes';

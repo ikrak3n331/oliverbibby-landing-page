@@ -1,8 +1,8 @@
 // Text slides up a little and fades in the first time it comes on screen. The headline block at the top does the same
-// as the page opens, from index2.css alone. The movement is set there too, under "Text coming in".
+// as the page opens, from site.css alone. The movement is set there too, under "Text coming in".
 const TEXT = [
   '.label', 'h2', '.intro', '.three h3', '.three p', '.three .tags', '.four h3', '.four p', '.ledger tr > *',
-  '.rules h3', '.rules p', '.quote p', '.quote figcaption', '.contact .button',
+  '.rules h3', '.rules p', '.quote p', '.quote figcaption', '.contact .button', '.prose > *', '.pull p', '.next .body',
 ].map(s => `.row:not(.profile) ${s}`).join();
 
 const STEP = 45; // ms between pieces that arrive together

@@ -1,4 +1,4 @@
-/* Styles for index2.html, the draft homepage. Colours, type and spacing are set in :root. */
+/* Styles for the whole site; the pages other than the homepage add src/pages.css. Colours, type and spacing are set in :root. */
 :root {
   --ink: #0F172A;
   --slate: #475569;
@@ -52,7 +52,7 @@ p, dd, td { text-wrap: pretty; }
 .nav { display: flex; gap: 36px; white-space: nowrap; }
 .nav a { padding-block: 10px; font-size: 1rem; font-weight: 500; text-decoration: none; transition: color .15s ease; }
 .nav a:hover { color: var(--blue); }
-/* Out of sight until someone scrolls back up (src/index2.ts), or tabs to it. Without JavaScript it stays put */
+/* Out of sight until someone scrolls back up (src/home.ts), or tabs to it. Without JavaScript it stays put */
 .js .head { position: fixed; inset: 0 0 auto; z-index: 10; margin: 0; padding-inline: var(--edge); background: #FFFFFF; border-bottom: 1px solid var(--rule); transform: translateY(-100%); transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
 .js .head.show, .js .head:has(:focus-visible) { transform: none; }
 .js .profile { border-top: 0; padding-top: clamp(48px, 7.4vw, 112px); }
@@ -99,7 +99,7 @@ html:not(.js) .watch { display: none; }
   .js .profile .actions, .js .facts { animation-delay: 240ms; }
 }
 
-/* Animation player: a full-screen dark dialog, opened by Watch Animation. src/index2.ts opens and closes it
+/* Animation player: a full-screen dark dialog, opened by Watch Animation. src/home.ts opens and closes it
    through a circle, so the page has to stay visible, and still, behind it */
 .player {
   --night: #030712;
