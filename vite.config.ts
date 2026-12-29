@@ -14,6 +14,7 @@ export default defineConfig({
         target: resolve(__dirname, 'work/target-microsite.html'),
         work_based: resolve(__dirname, 'work/work-based-learning.html'),
         bupa: resolve(__dirname, 'work/bupa-campaigns.html'),
+        jeep: resolve(__dirname, 'work/jeep-partner-program.html'),
         nova: resolve(__dirname, 'work/nova-entertainment.html'),
         // The old dark site, kept as a backup at /dark/
         dark_main: resolve(__dirname, 'dark/index.html'),
