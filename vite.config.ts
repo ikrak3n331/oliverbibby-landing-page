@@ -13,6 +13,7 @@ export default defineConfig({
         student: resolve(__dirname, 'work/student-travel.html'),
         target: resolve(__dirname, 'work/target-microsite.html'),
         work_based: resolve(__dirname, 'work/work-based-learning.html'),
+        officeworks: resolve(__dirname, 'work/officeworks.html'),
         bupa: resolve(__dirname, 'work/bupa-campaigns.html'),
         jeep: resolve(__dirname, 'work/jeep-partner-program.html'),
         nova: resolve(__dirname, 'work/nova-entertainment.html'),
