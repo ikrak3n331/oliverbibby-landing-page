@@ -17,6 +17,9 @@ export default defineConfig({
         bupa: resolve(__dirname, 'work/bupa-campaigns.html'),
         jeep: resolve(__dirname, 'work/jeep-partner-program.html'),
         nova: resolve(__dirname, 'work/nova-entertainment.html'),
+        previous_a: resolve(__dirname, 'work/previous-work-a.html'),
+        previous_b: resolve(__dirname, 'work/previous-work-b.html'),
+        previous_c: resolve(__dirname, 'work/previous-work-c.html'),
         // The old dark site, kept as a backup at /dark/
         dark_main: resolve(__dirname, 'dark/index.html'),
         dark_contact: resolve(__dirname, 'dark/contact.html'),
