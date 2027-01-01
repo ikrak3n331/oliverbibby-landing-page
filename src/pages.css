@@ -23,14 +23,6 @@
 .pull { grid-column: 4 / -1; max-width: 25em; font-size: clamp(1.5rem, 2.75vw, 2.375rem); line-height: 1.24; letter-spacing: -.016em; }
 .process { display: grid; gap: 24px; margin-block: 36px; padding-block: 26px; border-block: 1px solid var(--rule); color: var(--ink); }
 .process > div { display: grid; grid-template-columns: 8rem 1fr; gap: 10px var(--gap); align-items: baseline; }
-.points { padding-left: 1.2em; list-style: disc; }
-.points li + li { margin-top: .5em; }
-.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.steps li { counter-increment: step; display: grid; grid-template-columns: 11rem 1fr; gap: 8px var(--gap); align-items: baseline; padding-block: 20px; border-top: 1px solid var(--rule); }
-.steps li:first-child { border-top: 0; padding-top: 0; }
-.steps li:last-child { padding-bottom: 0; }
-.steps h3 { color: var(--ink); }
-.steps h3::before { content: counter(step) ". "; }
 
 /* Pictures */
 .shots { row-gap: var(--gap); }
@@ -86,5 +78,5 @@
   .js .opener, .js .contact--page { padding-top: 104px; }
   .form { grid-template-columns: 1fr; }
   .field { grid-column: 1 / -1; }
-  .process > div, .steps li { grid-template-columns: 1fr; }
+  .process > div { grid-template-columns: 1fr; }
 }
