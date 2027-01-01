@@ -1,0 +1,34 @@
+/* The AI page (ai/index.html): projects as a picture, title and description, then links in ruled lists.
+   Colours, type and the grid come from site.css, and the opening from pages.css */
+.opener { padding-bottom: clamp(48px, 5.4vw, 80px); }
+
+.group > h2 { grid-column: 1 / span 3; align-self: baseline; font-size: clamp(1.5rem, 2vw, 1.75rem); line-height: 1.25; letter-spacing: -.01em; }
+
+.projects { align-self: start; row-gap: 48px; }
+.projects > div { grid-column: span 3; }
+.projects img { width: 100%; height: auto; margin-bottom: 18px; }
+.projects .framed { outline: 1px solid var(--rule); outline-offset: -1px; }
+.projects p { margin-top: 8px; font-size: 1rem; color: var(--slate); }
+
+/* Each row is one link */
+.links { row-gap: clamp(44px, 4.6vw, 64px); }
+.links > div, .links ul, .links li { display: grid; grid-template-columns: subgrid; }
+.links :is(h3, ul, li) { grid-column: 1 / -1; }
+.links ul { margin-top: 18px; }
+.links li { position: relative; align-items: baseline; padding-block: 14px 15px; border-top: 1px solid var(--rule); }
+.links a { grid-column: 1 / span 3; font-weight: 600; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: #94A3B8; text-underline-offset: 5px; transition: color .15s ease, text-decoration-color .15s ease; }
+.links a::after { content: ""; position: absolute; inset: 0; }
+.links a:hover { color: var(--blue); text-decoration-color: currentColor; }
+.links p { grid-column: 4 / -1; color: var(--slate); }
+
+@media (max-width: 1099px) {
+  .group > h2 { grid-column: 1 / -1; margin-bottom: 24px; font-size: 1.875rem; }
+  .projects > div { grid-column: span 4; }
+  .links a { grid-column: 1 / span 4; }
+  .links p { grid-column: 5 / -1; }
+}
+@media (max-width: 700px) {
+  .projects { row-gap: 40px; }
+  .projects > div, .links a, .links p { grid-column: 1 / -1; }
+  .links p { margin-top: 2px; }
+}
