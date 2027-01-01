@@ -7,6 +7,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         contact: resolve(__dirname, 'contact.html'),
+        ai: resolve(__dirname, 'ai/index.html'), // unlisted: nothing links to it
         advertising: resolve(__dirname, 'work/advertising.html'),
         connected: resolve(__dirname, 'work/connected-experience.html'),
         ripple: resolve(__dirname, 'work/ripple-system.html'),

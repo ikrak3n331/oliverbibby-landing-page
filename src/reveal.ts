@@ -3,6 +3,7 @@
 const TEXT = [
   '.label', 'h2', '.intro', '.three h3', '.three p', '.three .tags', '.four h3', '.four p', '.ledger tr > *',
   '.rules h3', '.rules p', '.quote p', '.quote figcaption', '.contact .button', '.prose > *', '.pull p', '.next .body',
+  '.projects h3', '.projects p', '.links h3', '.links li',
 ].map(s => `.row:not(.profile) ${s}`).join();
 
 const STEP = 45; // ms between pieces that arrive together
