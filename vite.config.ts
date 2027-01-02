@@ -17,6 +17,8 @@ export default defineConfig({
         ai_rippleforce: resolve(__dirname, 'ai/rippleforce/index.html'),
         ai_this_website: resolve(__dirname, 'ai/this-website/index.html'),
         ai_the_attention_economy: resolve(__dirname, 'ai/the-attention-economy/index.html'),
+        ai_free_figma_templates: resolve(__dirname, 'ai/free-figma-templates/index.html'),
+        ai_salesforce_apps: resolve(__dirname, 'ai/salesforce-apps/index.html'),
         ai_treasure_dig: resolve(__dirname, 'ai/treasure-dig/index.html'),
         ai_images_and_video: resolve(__dirname, 'ai/images-and-video/index.html'),
         advertising: resolve(__dirname, 'work/advertising.html'),
