@@ -59,6 +59,7 @@ html, body { background: var(--night); }
 .shots + .text { border-top: 0; }
 .shots > .third { grid-column: span 4; }
 .shots > .half img { aspect-ratio: 685 / 463; object-fit: cover; }
+.shots > .wide img { aspect-ratio: auto; }
 .prose a:hover { color: var(--accent); }
 .more { padding-bottom: clamp(72px, 9vw, 140px); align-items: baseline; }
 .more a { justify-self: start; font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.15; letter-spacing: -.02em; text-decoration-thickness: 1px; text-decoration-color: #64748B; text-underline-offset: .16em; transition: color .15s ease, text-decoration-color .15s ease; }
