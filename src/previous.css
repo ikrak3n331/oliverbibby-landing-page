@@ -1,0 +1,39 @@
+/* Previous Work: one ruled row per project, words on the left and two pictures on the right.
+   Pictures never show wider than half their real pixels, so they stay sharp */
+.pw-open { padding-bottom: clamp(36px, 4vw, 56px); }
+.pw-open + .pa { border-top-color: var(--ink); }
+
+.pa { padding-block: clamp(40px, 4.5vw, 64px); align-items: start; grid-template-rows: auto auto 1fr; scroll-margin-top: 90px; } /* clears the top bar when a link lands here */
+.pa__head, .pa__text, .pa__out { grid-column: 1 / span 7; max-width: 42em; }
+.pa__head { grid-row: 1; }
+.pa__text { grid-row: 2; margin-top: 16px; }
+.pa__out { grid-row: 3; margin-top: 24px; }
+.pa__pics { grid-column: 9 / -1; grid-row: 1 / -1; display: grid; gap: var(--gap); max-width: 440px; }
+.pa__pics img { width: 100%; height: auto; }
+
+.pa h2 { font-size: clamp(1.75rem, 2.6vw, 2.375rem); line-height: 1.2; letter-spacing: -.015em; }
+.pw-sum { margin-top: 12px; font-family: var(--serif); font-size: clamp(1.25rem, 1.6vw, 1.4375rem); line-height: 1.35; letter-spacing: -.01em; text-wrap: pretty; }
+.pw-role { margin-top: 12px; font-size: .9375rem; line-height: 1.5; color: var(--slate); text-wrap: balance; }
+.pw-more { font-size: 1rem; line-height: 1.5; color: var(--slate); text-wrap: pretty; }
+.pw-tag { font-size: .9375rem; font-weight: 600; line-height: 1.5; color: var(--ink); }
+.pa__text .pw-tag { margin-top: 24px; }
+.pw-steps { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: step; font-size: 1rem; line-height: 1.5; color: var(--slate); }
+.pw-steps li { counter-increment: step; position: relative; padding-left: 1.75rem; text-wrap: pretty; }
+.pw-steps li + li { margin-top: 10px; }
+.pw-steps li::before { content: counter(step) "."; position: absolute; left: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pw-steps strong { font-weight: 600; color: var(--ink); }
+.pw-out { margin-top: 4px; font-size: 1rem; font-weight: 500; line-height: 1.5; color: var(--ink); text-wrap: balance; }
+
+@media (max-width: 1099px) {
+  .pa__pics { grid-column: 8 / -1; }
+}
+@media (max-width: 700px) {
+  /* One picture under the title, one after the outcome */
+  .pa { grid-template-rows: none; }
+  .pa__pics { display: contents; }
+  .pa__head, .pa__text, .pa__out, .pa__pics img { grid-column: 1 / -1; grid-row: auto; }
+  .pa__pics img { max-width: 440px; margin-top: 24px; }
+  .pa__text { order: 1; margin-top: 20px; }
+  .pa__out { order: 2; }
+  .pa__pics img:last-child { order: 3; }
+}

@@ -14,6 +14,7 @@ export default defineConfig({
         student: resolve(__dirname, 'work/student-travel.html'),
         target: resolve(__dirname, 'work/target-microsite.html'),
         work_based: resolve(__dirname, 'work/work-based-learning.html'),
+        previous: resolve(__dirname, 'work/previous-work.html'),
         // The old dark site, kept as a backup at /dark/
         dark_main: resolve(__dirname, 'dark/index.html'),
         dark_contact: resolve(__dirname, 'dark/contact.html'),
