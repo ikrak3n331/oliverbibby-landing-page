@@ -7,6 +7,7 @@
 <!-- unlisted: no other page links here, search engines are asked to skip it, and the sites below aren't told about it -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#030712">
 <link rel="icon" href="/icon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,23 +36,49 @@
     <p class="lede">My AI projects, and useful sites for making more.</p>
   </section>
 
-  <!-- To add a project, copy one <div> and change the picture (4:3, 960 by 720), title and description -->
+  <!-- To add a project, copy one <div>, change the picture (4:3, 960 by 720), title and description, and point the
+       title at its page. Copy a page in this folder to start the new one, and list it in vite.config.ts -->
   <section id="projects" class="row group" aria-labelledby="projects-h">
     <h2 id="projects-h">Projects</h2>
     <div class="body projects">
       <div>
-        <img class="framed" src="/ai/website.jpg" alt="The homepage, with Oliver Bibby as the headline" width="960" height="720">
-        <h3>This website</h3>
+        <img src="/ai/deckcaster-cards.jpg" alt="Three Deckcaster cards on a tavern table" width="960" height="720">
+        <h3><a href="/ai/deckcaster/">Deckcaster</a></h3>
+        <p>A free fantasy card game with 105 cards to collect and battle. Live on the web, Android and iPhone.</p>
+        <ul class="get" aria-label="Get Deckcaster">
+          <li><a href="https://www.deckcaster.com">Play online</a></li>
+          <li><a href="https://play.google.com/store/apps/details?id=com.deckcaster.game">Google Play</a></li>
+          <li><a href="https://apps.apple.com/app/id6799606915">App Store</a></li>
+        </ul>
+      </div>
+      <div>
+        <img src="/ai/cue-card.jpg" alt="The Cue-mand and Conquer title screen" width="960" height="720">
+        <h3><a href="/ai/cue-mand-and-conquer/">Cue-mand and Conquer</a></h3>
+        <p>Pool meets fantasy battle. Pot the goblins, protect the villagers and pick a new power after each wave.</p>
+      </div>
+      <div>
+        <img src="/ai/sums-card.jpg" alt="An orange monster above the sum five take away two" width="960" height="720">
+        <h3><a href="/ai/silly-sums/">Silly sums</a></h3>
+        <p>A bright game for young children, with sums, picture words and spelling, and a party at every level.</p>
+      </div>
+      <div>
+        <img src="/ai/rippleforce-card.jpg" alt="Rippleforce colours, buttons, tags and type" width="960" height="720">
+        <h3><a href="/ai/rippleforce/">Rippleforce design system</a></h3>
+        <p>A guide that helps Salesforce sites match Ripple, the Victorian Government’s design system.</p>
+      </div>
+      <div>
+        <img src="/ai/website.jpg" alt="The homepage, with Oliver Bibby as the headline" width="960" height="720">
+        <h3><a href="/ai/this-website/">This website</a></h3>
         <p>Designed and built with Claude. I set the direction and made the calls, and Claude drew up the options and wrote the code.</p>
       </div>
       <div>
         <img src="/sketches/collaboration.jpg" alt="A one-line drawing from the homepage" width="960" height="720">
-        <h3>One-line drawings</h3>
+        <h3><a href="/ai/one-line-drawings/">One-line drawings</a></h3>
         <p>Three pictures for the homepage, made with Higgsfield. Code then draws each one in, line by line, as you scroll to it.</p>
       </div>
       <div>
         <img src="/ai/styles.jpg" alt="Six of the styles: ink brush, bent wire, engraving, flat colour, paper and blue and white china" width="960" height="720">
-        <h3>Twenty illustration styles</h3>
+        <h3><a href="/ai/illustration-styles/">Twenty illustration styles</a></h3>
         <p>The same three ideas pictured twenty ways, from ink brush to blue and white china, to find the right look for this site.</p>
       </div>
     </div>
