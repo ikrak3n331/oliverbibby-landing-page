@@ -7,7 +7,14 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         contact: resolve(__dirname, 'contact.html'),
-        ai: resolve(__dirname, 'ai/index.html'), // unlisted: nothing links to it
+        ai: resolve(__dirname, 'ai/index.html'), // unlisted: nothing outside /ai/ links to it or its project pages
+        ai_deckcaster: resolve(__dirname, 'ai/deckcaster/index.html'),
+        ai_cue_mand_and_conquer: resolve(__dirname, 'ai/cue-mand-and-conquer/index.html'),
+        ai_silly_sums: resolve(__dirname, 'ai/silly-sums/index.html'),
+        ai_rippleforce: resolve(__dirname, 'ai/rippleforce/index.html'),
+        ai_this_website: resolve(__dirname, 'ai/this-website/index.html'),
+        ai_one_line_drawings: resolve(__dirname, 'ai/one-line-drawings/index.html'),
+        ai_illustration_styles: resolve(__dirname, 'ai/illustration-styles/index.html'),
         advertising: resolve(__dirname, 'work/advertising.html'),
         connected: resolve(__dirname, 'work/connected-experience.html'),
         ripple: resolve(__dirname, 'work/ripple-system.html'),

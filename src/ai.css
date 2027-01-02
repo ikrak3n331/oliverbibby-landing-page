@@ -1,5 +1,23 @@
-/* The AI page (ai/index.html): projects as a picture, title and description, then links in ruled lists.
-   Colours, type and the grid come from site.css, and the opening from pages.css */
+/* The AI page (ai/index.html) and its project pages (ai/<project>/index.html). Type and the grid come from site.css, and
+   the opening, text and pictures from pages.css. These are the only dark pages on the site: this file is loaded
+   nowhere else, so the colours below can't reach the white ones. They match the homepage animation */
+:root {
+  --night: #030712;
+  --ink: #F8FAFC;
+  --slate: #A3AEC0;
+  --rule: rgba(255, 255, 255, .2);
+  --accent: #A5B4FC;
+  color-scheme: dark;
+}
+html, body { background: var(--night); }
+.js .head { background: var(--night); }
+.logo img { filter: brightness(0) invert(1); }
+:focus-visible { outline-color: var(--accent); }
+.skip { background: #FFFFFF; color: var(--night); }
+.nav a:hover, .nav a[aria-current] { color: var(--accent); }
+.button:hover { background: #FFFFFF; color: var(--night); }
+.button--line:hover { background: none; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+
 .opener { padding-bottom: clamp(48px, 5.4vw, 80px); }
 
 .group > h2 { grid-column: 1 / span 3; align-self: baseline; font-size: clamp(1.5rem, 2vw, 1.75rem); line-height: 1.25; letter-spacing: -.01em; }
@@ -7,7 +25,15 @@
 .projects { align-self: start; row-gap: 48px; }
 .projects > div { grid-column: span 3; }
 .projects img { width: 100%; height: auto; margin-bottom: 18px; }
-.projects .framed { outline: 1px solid var(--rule); outline-offset: -1px; }
+.projects > div { position: relative; }
+.projects img { aspect-ratio: 4 / 3; object-fit: cover; }
+.projects h3 a { text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: #64748B; text-underline-offset: 5px; transition: color .15s ease, text-decoration-color .15s ease; }
+.projects h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole card is the link */
+.projects > div:hover h3 a { color: var(--accent); text-decoration-color: currentColor; }
+/* Store links sit above the card's own link */
+.get { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 2px 20px; width: fit-content; margin-top: 8px; }
+.get a { display: block; padding-block: 8px; font-size: 1rem; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: color .15s ease; }
+.get a:hover { color: var(--accent); }
 .projects p { margin-top: 8px; font-size: 1rem; color: var(--slate); }
 
 /* Each row is one link */
@@ -16,10 +42,22 @@
 .links :is(h3, ul, li) { grid-column: 1 / -1; }
 .links ul { margin-top: 18px; }
 .links li { position: relative; align-items: baseline; padding-block: 14px 15px; border-top: 1px solid var(--rule); }
-.links a { grid-column: 1 / span 3; font-weight: 600; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: #94A3B8; text-underline-offset: 5px; transition: color .15s ease, text-decoration-color .15s ease; }
+.links a { grid-column: 1 / span 3; font-weight: 600; text-decoration-line: underline; text-decoration-thickness: 1px; text-decoration-color: #64748B; text-underline-offset: 5px; transition: color .15s ease, text-decoration-color .15s ease; }
 .links a::after { content: ""; position: absolute; inset: 0; }
-.links a:hover { color: var(--blue); text-decoration-color: currentColor; }
+.links a:hover { color: var(--accent); text-decoration-color: currentColor; }
 .links p { grid-column: 4 / -1; color: var(--slate); }
+
+/* Project pages */
+.opener .actions { gap: 12px; }
+.hero-shot[width="960"] { max-width: 960px; } /* no wider than its real pixels */
+.opener + .shots { border-top: 0; padding-top: clamp(28px, 3vw, 44px); padding-bottom: 0; }
+.shots + .text { border-top: 0; }
+.shots > .third { grid-column: span 4; }
+.shots > .half img { aspect-ratio: 685 / 463; object-fit: cover; }
+.prose a:hover { color: var(--accent); }
+.more { padding-bottom: clamp(72px, 9vw, 140px); align-items: baseline; }
+.more a { justify-self: start; font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.15; letter-spacing: -.02em; text-decoration-thickness: 1px; text-decoration-color: #64748B; text-underline-offset: .16em; transition: color .15s ease, text-decoration-color .15s ease; }
+.more a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
 @media (max-width: 1099px) {
   .group > h2 { grid-column: 1 / -1; margin-bottom: 24px; font-size: 1.875rem; }
@@ -31,4 +69,5 @@
   .projects { row-gap: 40px; }
   .projects > div, .links a, .links p { grid-column: 1 / -1; }
   .links p { margin-top: 2px; }
+  .shots > .third { grid-column: 1 / -1; }
 }
