@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
+// The date on /ai/this-website/: each change to the site builds it again, so this is the day it was last updated
+process.env.VITE_BUILT = new Date().toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Australia/Melbourne' });
+
 export default defineConfig({
   build: {
     rollupOptions: {
@@ -13,7 +16,6 @@ export default defineConfig({
         ai_silly_sums: resolve(__dirname, 'ai/silly-sums/index.html'),
         ai_rippleforce: resolve(__dirname, 'ai/rippleforce/index.html'),
         ai_this_website: resolve(__dirname, 'ai/this-website/index.html'),
-        ai_one_line_drawings: resolve(__dirname, 'ai/one-line-drawings/index.html'),
         ai_the_attention_economy: resolve(__dirname, 'ai/the-attention-economy/index.html'),
         ai_treasure_dig: resolve(__dirname, 'ai/treasure-dig/index.html'),
         ai_images_and_video: resolve(__dirname, 'ai/images-and-video/index.html'),

@@ -52,6 +52,7 @@ html, body { background: var(--night); }
 .links p { grid-column: 4 / -1; color: var(--slate); }
 
 /* Project pages */
+.dates { margin-top: 20px; font-size: 1rem; color: var(--slate); }
 .opener .actions { gap: 12px; }
 .hero-shot[width="960"] { max-width: 960px; } /* no wider than its real pixels */
 .opener + .shots { border-top: 0; padding-top: clamp(28px, 3vw, 44px); padding-bottom: 0; }
