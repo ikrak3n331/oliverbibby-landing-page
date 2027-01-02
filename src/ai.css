@@ -19,6 +19,10 @@ html, body { background: var(--night); }
 .button--line:hover { background: none; color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 
 .opener { padding-bottom: clamp(48px, 5.4vw, 80px); }
+.hidden-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* the AI page's title, kept for screen readers */
+
+/* Rounded pictures, in this section only */
+.projects img, .hero-shot, .shots img { border-radius: 16px; }
 
 .group > h2 { grid-column: 1 / span 3; align-self: baseline; font-size: clamp(1.5rem, 2vw, 1.75rem); line-height: 1.25; letter-spacing: -.01em; }
 
@@ -59,6 +63,30 @@ html, body { background: var(--night); }
 .more a { justify-self: start; font-family: var(--serif); font-size: clamp(2rem, 3.6vw, 3.25rem); line-height: 1.15; letter-spacing: -.02em; text-decoration-thickness: 1px; text-decoration-color: #64748B; text-underline-offset: .16em; transition: color .15s ease, text-decoration-color .15s ease; }
 .more a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
+/* Images and video */
+.opener + .row:has(.gallery) { border-top: 0; padding-top: 0; }
+.filters { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; transition: border-color .15s ease, color .15s ease; }
+.filters button:hover { border-color: var(--accent); color: var(--accent); }
+.filters button[aria-pressed="true"] { background: #FFFFFF; border-color: #FFFFFF; color: var(--night); }
+.count { grid-column: 1 / -1; margin-top: 20px; color: var(--slate); font-size: 1rem; }
+/* Rows of equal height: each picture takes width in step with its shape (--r), and the filler keeps the last row from stretching */
+.gallery { --tall: 220px; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.gallery a { position: relative; flex: var(--r) 1 calc(var(--r) * var(--tall)); max-width: calc(var(--r) * var(--tall) * 1.7); aspect-ratio: var(--r); overflow: hidden; border-radius: 12px; background: #111827; }
+.gallery a[hidden] { display: none; }
+.gallery::after { content: ""; flex: 1000 1 0; }
+.gallery img { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .15s ease; }
+.gallery a:hover img { opacity: .8; }
+.gallery a[data-kind="video"]::after { content: ""; position: absolute; left: 12px; bottom: 12px; width: 36px; height: 36px; border-radius: 50%; background: rgba(3, 7, 18, .75) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3E%3Cpath d='M5 3.2v9.6L12.6 8z'/%3E%3C/svg%3E") center / 18px no-repeat; }
+.viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: var(--night); color: var(--ink); }
+.viewer[open] { display: grid; grid-template-rows: 1fr auto; }
+.stage { display: grid; place-items: center; min-height: 0; padding: 20px 20px 0; }
+.stage > * { width: min(100%, calc((100dvh - 110px) * var(--ratio))); height: auto; border-radius: 16px; background: #111827 center / cover; }
+.viewer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; padding: 12px 20px 18px; }
+.caption { flex: 1; color: var(--slate); font-size: 1rem; }
+.viewer button { min-height: 44px; padding: 8px 14px; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.viewer button:hover { color: var(--accent); }
+
 @media (max-width: 1099px) {
   .group > h2 { grid-column: 1 / -1; margin-bottom: 24px; font-size: 1.875rem; }
   .projects > div { grid-column: span 4; }
@@ -70,4 +98,10 @@ html, body { background: var(--night); }
   .projects > div, .links a, .links p { grid-column: 1 / -1; }
   .links p { margin-top: 2px; }
   .shots > .third { grid-column: 1 / -1; }
+  .gallery { --tall: 130px; gap: 6px; }
+  .gallery a { border-radius: 8px; }
+  .stage { padding-inline: 12px; }
+  .caption { flex-basis: 100%; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--side, 20px) * -1); padding: 4px 20px; scrollbar-width: none; }
+  .filters button { flex: none; }
 }
